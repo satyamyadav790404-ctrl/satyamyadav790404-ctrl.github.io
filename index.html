@@ -1,170 +1,64 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Satyam Yadav — मुफ्त पढ़ाई सामग्री, उपयोगी टूल्स और क्रिएटर संसाधन।">
-  <meta name="theme-color" content="#102a43">
-  <meta name="google-site-verification" content="PI-P-marcWpqSJNbXmADpQ5rt1Ig7oopxfb-h3JrH3w">
-  <title>Satyam Yadav | सीखें, बढ़ें और आगे बढ़ें</title>
-  <style>
-    :root{--navy:#102a43;--blue:#1769aa;--gold:#f4b942;--ink:#183044;--muted:#627d98;--bg:#f4f8fc}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
-    header{background:linear-gradient(125deg,#102a43,#1769aa);color:white;padding:22px 6% 64px}
-    nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-    .brand{font-size:1.45rem;font-weight:850;letter-spacing:.3px}
-    .brand span{color:var(--gold)}
-    nav a{color:white;text-decoration:none;margin-left:16px;font-weight:650;font-size:.95rem}
-    .hero{max-width:900px;margin:55px auto 0;text-align:center}
-    .tag{display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:5px 14px;font-size:.9rem}
-    h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.15;margin:18px 0}
-    .hero p{font-size:1.1rem;color:#e4eef7;max-width:680px;margin:0 auto 24px}
-    .btn{display:inline-block;background:var(--gold);color:#172b3a;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:800;border:0;cursor:pointer}
-    main{max-width:1100px;margin:-28px auto 0;padding:0 18px 50px}
-    .section{margin:38px 0}
-    .section h2{font-size:1.7rem;margin-bottom:8px}
-    .intro{color:var(--muted);margin-top:0}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-    .card,.tool{background:white;border-radius:16px;padding:22px;box-shadow:0 8px 28px #102a4310;border:1px solid #e6edf4}
-    .icon{font-size:1.8rem}
-    .card h3{margin:8px 0}
-    .card p{color:var(--muted);margin-top:0}
-    .card a{color:var(--blue);font-weight:750;text-decoration:none}
-    .tool{max-width:650px}
-    .tool input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;margin:8px 0 14px;font:inherit}
-    .result{font-weight:800;color:var(--blue);min-height:28px}
-    .notice{background:#fff7df;border-left:4px solid var(--gold);padding:14px 17px;border-radius:8px;color:#614b18}
-    .ad-slot{border:1px dashed #9fb3c8;border-radius:12px;padding:18px;text-align:center;color:#627d98;background:#f9fbfd}
-    footer{background:var(--navy);color:#dce8f2;text-align:center;padding:28px 18px}
-    footer a{color:var(--gold)}
-    @media(max-width:600px){nav{justify-content:center}nav a{margin:0 7px}.hero{margin-top:35px}}
-  </style>
-</head>
-<body>
-  <header>
-    <nav>
-      <div class="brand">SATYAM <span>YADAV</span></div>
-      <div>
-        <a href="#resources">पढ़ाई</a>
-        <a href="#tools">फ्री टूल्स</a>
-        <a href="#creator">क्रिएटर</a>
-        <a href="#earn">सहयोग</a>
-      </div>
-    </nav>
-    <div class="hero">
-      <span class="tag">सीखना • बनाना • आगे बढ़ना</span>
-      <h1>आपकी मेहनत,<br>आपकी अगली सफलता।</h1>
-      <p>विद्यार्थियों के लिए आसान अध्ययन सामग्री, रोज़मर्रा के उपयोगी टूल्स और नए क्रिएटर्स के लिए शुरुआती मार्गदर्शन — एक ही जगह।</p>
-      <a class="btn" href="#resources">अभी एक्सप्लोर करें</a>
-    </div>
-  </header>
-  <main>
-    <section class="section" id="resources">
-      <h2>📚 सीखने के संसाधन</h2>
-      <p class="intro">सरल भाषा में पढ़ें, अभ्यास करें और अपनी तैयारी बेहतर बनाएँ।</p>
-      <div class="grid">
-        <article class="card">
-          <div class="icon">🧪</div>
-          <h3>कक्षा 12 विज्ञान</h3>
-          <p>भौतिक विज्ञान और रसायन विज्ञान के नोट्स, सूत्र और अभ्यास प्रश्न।</p>
-          <a href="mailto:contact@example.com">सामग्री के लिए संपर्क करें →</a>
-        </article>
-        <article class="card">
-          <div class="icon">📝</div>
-          <h3>हिंदी और अंग्रेज़ी</h3>
-          <p>व्याकरण, लेखन अभ्यास और अनुवाद सीखने के आसान तरीके।</p>
-          <a href="mailto:contact@example.com">अभ्यास सामग्री माँगें →</a>
-        </article>
-        <article class="card">
-          <div class="icon">🎬</div>
-          <h3>नए वीडियो क्रिएटर्स</h3>
-          <p>वीडियो आइडिया, स्क्रिप्ट प्लानिंग और थंबनेल के शुरुआती सुझाव।</p>
-          <a href="#creator">क्रिएटर गाइड देखें →</a>
-        </article>
-      </div>
-    </section>
-    <section class="section" id="tools">
-      <h2>🧰 मुफ्त उपयोगी टूल</h2>
-      <p class="intro">ये टूल इसी पेज पर चलते हैं; कोई भुगतान या साइन-अप नहीं।</p>
-      <div class="grid">
-        <div class="tool">
-          <h3>प्रतिशत कैलकुलेटर</h3>
-          <label for="marks">प्राप्त अंक</label>
-          <input id="marks" type="number" min="0" placeholder="जैसे 420">
-          <label for="total">कुल अंक</label>
-          <input id="total" type="number" min="1" placeholder="जैसे 500">
-          <button class="btn" onclick="calc()">प्रतिशत निकालें</button>
-          <p class="result" id="answer" aria-live="polite"></p>
-        </div>
-        <div class="tool">
-          <h3>शब्द गिनने वाला टूल</h3>
-          <label for="words">अपना टेक्स्ट लिखें</label>
-          <input id="words" type="text" placeholder="यहाँ लिखें..." oninput="countWords()">
-          <p class="result" id="wordcount">शब्द: 0</p>
-          <p class="intro">लंबे उत्तर या छोटे पैराग्राफ की शब्द संख्या देखें।</p>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="creator">
-      <h2>🎥 क्रिएटर कॉर्नर</h2>
-      <div class="card">
-        <h3>वीडियो बनाने के 3 शुरुआती कदम</h3>
-        <ol>
-          <li>एक स्पष्ट विषय चुनें और दर्शक को मिलने वाला लाभ तय करें।</li>
-          <li>वीडियो की छोटी, मौलिक स्क्रिप्ट लिखें।</li>
-          <li>शीर्षक और थंबनेल विषय के अनुसार रखें; भ्रामक दावा न करें।</li>
-        </ol>
-      </div>
-    </section>
-    <section class="section" id="earn">
-      <h2>🤝 वेबसाइट को सहयोग दें</h2>
-      <p class="intro">अगर यह वेबसाइट आपके काम आई, तो इसे दूसरों के साथ साझा करें। भविष्य में पात्रता और नियम पूरे होने पर विज्ञापन, affiliate सुझाव या अपनी डिजिटल अध्ययन सामग्री जोड़ी जा सकती है।</p>
-      <div class="grid">
-        <div class="card">
-          <div class="icon">📢</div>
-          <h3>विज्ञापन</h3>
-          <p>विज्ञापन नेटवर्क की मंजूरी मिलने के बाद ही विज्ञापन दिखाए जा सकेंगे। अभी इस साइट पर विज्ञापन सक्रिय नहीं हैं।</p>
-        </div>
-        <div class="card">
-          <div class="icon">🔗</div>
-          <h3>Affiliate सुझाव</h3>
-          <p>भविष्य में उपयोगी उत्पादों के affiliate लिंक जोड़े जा सकते हैं। ऐसे लिंक होने पर साफ-साफ बताया जाएगा कि उनसे कमीशन मिल सकता है।</p>
-        </div>
-        <div class="card">
-          <div class="icon">📘</div>
-          <h3>डिजिटल सामग्री</h3>
-          <p>भविष्य में मौलिक नोट्स और अध्ययन सामग्री उपलब्ध कराई जा सकती है। अभी कोई भुगतान या खरीद सुविधा चालू नहीं है।</p>
-        </div>
-      </div>
-      <p class="notice">महत्वपूर्ण: वेबसाइट पर आने, क्लिक करने या टूल इस्तेमाल करने भर से अपने-आप पैसे नहीं मिलते। कमाई के लिए वास्तविक उपयोगी सामग्री, दर्शक, संबंधित प्लेटफ़ॉर्म की मंजूरी और नियमों का पालन जरूरी है। नकली क्लिक/ट्रैफिक न खरीदें।</p>
-    </section>
-    <section class="section" id="about">
-      <h2>ℹ️ Satyam Yadav के बारे में</h2>
-      <p>यह विद्यार्थियों और नए क्रिएटर्स के लिए एक शुरुआती मुफ्त जानकारी मंच है।</p>
-      <p>संपर्क ईमेल जोड़ने के लिए साइट के कोड में <b>contact@example.com</b> को अपने सार्वजनिक संपर्क ईमेल से बदलें।</p>
-    </section>
-  </main>
-  <footer>
-    <strong>SATYAM YADAV</strong><br>
-    सीखते रहें, आगे बढ़ते रहें।<br>
-    <small>© 2026 Satyam Yadav • जानकारी और शिक्षा संबंधी उद्देश्य</small>
-  </footer>
-  <script>
-    function calc(){
-      const m=Number(document.getElementById('marks').value),
-            t=Number(document.getElementById('total').value),
-            a=document.getElementById('answer');
-      if(!Number.isFinite(m)||!Number.isFinite(t)||t<=0||m<0||m>t){
-        a.textContent='कृपया सही अंक भरें।';
-        return;
-      }
-      a.textContent='आपका प्रतिशत: '+(m/t*100).toFixed(2)+'%';
-    }
-    function countWords(){
-      const s=document.getElementById('words').value.trim();
-      document.getElementById('wordcount').textContent='शब्द: '+(s?s.split(/\s+/).length:0);
-    }
-  </script>
+    const v=Number(document.getElementById('guess').value),out=document.getElementById('guessResult');
+    if(!v||v<1||v>20||!Number.isInteger(v)){out.textContent='1 से 20 के बीच पूरा नंबर लिखें।';return;}
+    if(tries<=0){out.textContent='मौके खत्म! नया नंबर दबाएँ।';return;}
+    tries--;
+    if(v===secret){out.textContent='सही जवाब! 🎉 आपने नंबर पहचान लिया।';tries=0;}
+    else if(tries===0)out.textContent=`मौके खत्म! सही नंबर ${secret} था। नया नंबर दबाएँ।`;
+    else out.textContent=(v<secret?'थोड़ा बड़ा नंबर सोचें।':'थोड़ा छोटा नंबर सोचें।')+` बाकी मौके: ${tries}`;
+  }
+  newNumber();
+
+  const qs=[
+    {q:'भारत की राजधानी क्या है?',o:['मुंबई','नई दिल्ली','जयपुर','लखनऊ'],a:1},
+    {q:'एक सप्ताह में कितने दिन होते हैं?',o:['5','6','7','8'],a:2},
+    {q:'सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?',o:['पृथ्वी','मंगल','बृहस्पति','शुक्र'],a:2},
+    {q:'पानी का रासायनिक सूत्र क्या है?',o:['CO₂','H₂O','O₂','NaCl'],a:1},
+    {q:'इंद्रधनुष में सामान्यतः कितने रंग बताए जाते हैं?',o:['5','6','7','8'],a:2}
+  ];
+  let qi=0,score=0,answered=false;
+  function renderQ(){
+    answered=false;document.getElementById('quizProgress').textContent=`सवाल ${qi+1} / ${qs.length}`;
+    document.getElementById('question').textContent=qs[qi].q;document.getElementById('quizResult').textContent='';
+    document.getElementById('nextQuestion').style.display='none';
+    const box=document.getElementById('options');box.innerHTML='';
+    qs[qi].o.forEach((v,i)=>{const b=document.createElement('button');b.className='quizopt';b.textContent=v;b.onclick=()=>answerQ(i);box.appendChild(b);});
+    document.getElementById('quizScore').textContent='स्कोर: '+score;
+  }
+  function answerQ(i){
+    if(answered)return;answered=true;
+    const correct=i===qs[qi].a;if(correct)score+=10;
+    document.getElementById('quizResult').textContent=correct?'बिल्कुल सही! +10 पॉइंट 🎉':'सही जवाब: '+qs[qi].o[qs[qi].a];
+    document.querySelectorAll('.quizopt').forEach(b=>b.disabled=true);
+    document.getElementById('quizScore').textContent='स्कोर: '+score;
+    const n=document.getElementById('nextQuestion');n.style.display='inline-block';n.textContent=qi===qs.length-1?'फिर से खेलें ↻':'अगला सवाल →';
+  }
+  function nextQ(){if(qi===qs.length-1){qi=0;score=0;}else qi++;renderQ();}
+  renderQ();
+
+  const jokes=[
+    'टीचर: होमवर्क कहाँ है? छात्र: सर, कॉपी घर पर आराम कर रही है। 😄',
+    'दोस्त: पढ़ाई कैसी चल रही है? दूसरा: किताब खोलते ही नींद से मुलाकात हो जाती है! 😂',
+    'मम्मी: फोन छोड़कर पढ़ लो। बेटा: बस मम्मी, फोन में ही तो पढ़ाई का वीडियो ढूँढ रहा हूँ! 😅',
+    'टीचर: सबसे तेज़ क्या चलता है? छात्र: छुट्टी की घंटी सुनते ही मेरे पैर! 🏃'
+  ];
+  function newJoke(){let j=jokes[Math.floor(Math.random()*jokes.length)];document.getElementById('jokeText').textContent=j;}
+  function makePrompt(){
+    const topic=document.getElementById('topic').value.trim(),style=document.getElementById('style').value;
+    if(!topic){document.getElementById('promptOutput').value='पहले वीडियो का विषय लिखें।';return;}
+    document.getElementById('promptOutput').value=`Create a ${style} short video about: ${topic}. Use expressive characters, a clear beginning, an interesting middle, and a satisfying ending. Keep character appearance consistent across scenes. Use vertical 9:16 framing, smooth camera movement, detailed background, and family-friendly visuals.`;
+    document.getElementById('copyResult').textContent='';
+  }
+  async function copyPrompt(){
+    const t=document.getElementById('promptOutput').value;
+    if(!t){document.getElementById('copyResult').textContent='पहले prompt बनाएँ।';return;}
+    try{await navigator.clipboard.writeText(t);document.getElementById('copyResult').textContent='Prompt कॉपी हो गया!';}
+    catch(e){document.getElementById('promptOutput').select();document.getElementById('copyResult').textContent='टेक्स्ट चुना गया है — Copy दबाएँ।';}
+  }
+  async function shareSite(){
+    const data={title:'SATYAM HUB',text:'गेम्स, क्विज़ और क्रिएटर टूल्स — SATYAM HUB देखें!',url:location.href};
+    if(navigator.share){try{await navigator.share(data)}catch(e){}}
+    else{try{await navigator.clipboard.writeText(location.href);alert('वेबसाइट का लिंक कॉपी हो गया!')}catch(e){alert('ब्राउज़र के एड्रेस बार से लिंक कॉपी करें।')}}
+  }
+</script>
 </body>
-</html>
+    </html>
