@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Satyam Yadav Hub - स्टाइलिश नाम, 8 मिनी गेम्स, पढ़ाई टिप्स, AI वीडियो आइडिया, YouTube गाइड और मीडिया प्लेयर।">
   <title>Satyam Yadav Hub</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
@@ -194,7 +195,7 @@
   <div class="container">
     <header>
       <h1>⚡ Satyam Yadav Hub</h1>
-      <p>स्टाइलिश नाम, 8 मज़ेदार गेम्स, पढ़ाई टिप्स, AI वीडियो आइडिया, YouTube गाइड और मीडिया प्लेयर</p>
+      <p>Satyam Yadav Hub पर स्टाइलिश नाम, 8 मज़ेदार गेम्स, पढ़ाई टिप्स, AI वीडियो आइडिया, YouTube गाइड और मीडिया प्लेयर</p>
     </header>
 
     <div class="tabs">
@@ -236,7 +237,6 @@
     <div id="games" class="section">
       <h2>🎮 मिनी गेम्स ज़ोन (8 गेम्स)</h2>
       <div class="games-grid">
-        <!-- गेम 1 -->
         <div class="game-card">
           <h3>🔢 नंबर गेसिंग गेम</h3>
           <p>1 से 20 के बीच सही नंबर पहचानिए!</p>
@@ -246,7 +246,6 @@
           <p id="guessMsg" style="margin-top:8px; font-weight:bold;"></p>
         </div>
 
-        <!-- गेम 2 -->
         <div class="game-card">
           <h3>✊ रॉक-पेपर-सीज़र्स</h3>
           <p>कंप्यूटर के खिलाफ अपनी चाल चुनें:</p>
@@ -258,7 +257,6 @@
           <p id="rpsMsg" style="margin-top:8px; font-weight:bold;"></p>
         </div>
 
-        <!-- गेम 3 -->
         <div class="game-card">
           <h3>⚡ फास्ट क्लिक चैलेंज</h3>
           <p>10 सेकंड में ज़्यादा से ज़्यादा क्लिक!</p>
@@ -267,7 +265,6 @@
           <p id="clickStatus" style="margin-top:8px; font-weight:bold;">स्कोर: 0 | समय: 10s</p>
         </div>
 
-        <!-- गेम 4 -->
         <div class="game-card">
           <h3>🎨 कलर मैच गेम</h3>
           <p>सही रंग का नाम चुनें:</p>
@@ -276,7 +273,6 @@
           <p id="colorMsg" style="margin-top:6px; font-weight:bold;"></p>
         </div>
 
-        <!-- गेम 5 -->
         <div class="game-card">
           <h3>❌⭕ टिक-टैक-टो</h3>
           <div id="tttBoard" class="ttt-board"></div>
@@ -284,7 +280,6 @@
           <button class="tab-btn" onclick="resetTTT()">रीसेट करें</button>
         </div>
 
-        <!-- गेम 6 -->
         <div class="game-card">
           <h3>🧮 मैथ क्विज़ गेम</h3>
           <p id="mathQuestion" style="font-size:1.2rem; font-weight:bold; margin:8px 0;"></p>
@@ -293,7 +288,6 @@
           <p id="mathMsg" style="margin-top:8px; font-weight:bold;">स्कोर: 0</p>
         </div>
 
-        <!-- गेम 7 -->
         <div class="game-card">
           <h3>🃏 मेमोरी कार्ड मैच</h3>
           <p>एक जैसे इमोजी कार्ड ढूँढें!</p>
@@ -302,7 +296,6 @@
           <button class="tab-btn" onclick="initMemoryGame()">नया गेम</button>
         </div>
 
-        <!-- गेम 8 -->
         <div class="game-card">
           <h3>🪙 हेड या टेल (टॉस)</h3>
           <p>सिक्का उछालकर अपनी किस्मत आज़माएं:</p>
@@ -519,7 +512,6 @@
       });
     }
 
-    // पढ़ाई की नई टिप जोड़ना
     function addStudyTip() {
       const titleInput = document.getElementById('customTipTitle');
       const textInput = document.getElementById('customTipText');
@@ -542,7 +534,6 @@
       textInput.value = '';
     }
 
-    // YouTube डेमो सब्सक्राइबर काउंटर
     let demoSubs = 1250;
     let demoInterval = null;
     function startDemoCounter() {
@@ -560,7 +551,6 @@
       document.getElementById('ytDemoLabel').textContent = 'डेमो काउंटर रोका गया (असली सब्सक्राइबर नहीं)।';
     }
 
-    // रेडी टिप्स व जानकारी
     const topicGuides = {
       'पढ़ाई': { title: 'पढ़ाई टिप्स', body: 'छोटे लक्ष्य बनाएं, 25–30 मिनट फोकस से पढ़ें, कठिन हिस्से को पहले हल करें और पढ़ी हुई बात अपने शब्दों में लिखकर दोहराएँ।' },
       'कोडिंग': { title: 'कोडिंग और वेबसाइट टिप्स', body: 'HTML से ढाँचा, CSS से डिज़ाइन और JavaScript से इंटरैक्शन बनता है। पहले एक छोटा पेज बनाएं, फिर एक-एक करके नए फीचर जोड़ें।' },
@@ -583,7 +573,6 @@
       document.getElementById('topicAnswerBox').innerHTML = `<h3>"${document.getElementById('topicQueryInput').value.trim()}" के लिए मार्गदर्शन</h3><p>मूल बातें समझें, उदाहरण देखें और छोटा अभ्यास करें। ऊपर के बटन से तैयार टिप्स भी देखी जा सकती हैं।</p>`;
     }
 
-    // गेम 1: नंबर गेसिंग
     let secretNum = Math.floor(Math.random() * 20) + 1;
     function checkGuess() {
       const val = parseInt(document.getElementById('guessInput').value);
@@ -599,7 +588,6 @@
       document.getElementById('guessMsg').textContent = 'नया गेम शुरू!';
     }
 
-    // गेम 2: रॉक-पेपर-सीज़र्स
     function playRPS(user) {
       const choices = ['रॉक', 'पेपर', 'सीज़र्स'];
       const comp = choices[Math.floor(Math.random() * 3)];
@@ -609,7 +597,6 @@
       document.getElementById('rpsMsg').textContent = `आप: ${user} | कंप्यूटर: ${comp} — ${res}`;
     }
 
-    // गेम 3: फास्ट क्लिक
     let clicks = 0, timerId = null, gameRunning = false;
     function startClickGame() {
       clearInterval(timerId);
@@ -633,7 +620,6 @@
       document.getElementById('clickStatus').textContent = `स्कोर: ${clicks}`;
     }
 
-    // गेम 4: कलर मैच
     const colors = [
       { name: 'लाल', hex: '#ef4444' },
       { name: 'नीला', hex: '#3b82f6' },
@@ -658,7 +644,6 @@
       });
     }
 
-    // गेम 5: टिक-टैक-टो
     let tttState = Array(9).fill('');
     let tttTurn = 'X';
     let tttOver = false;
@@ -697,7 +682,6 @@
       renderTTT();
     }
 
-    // गेम 6: मैथ क्विज़
     let mathAns = 0, mathScore = 0;
     function newMathQ() {
       const a = Math.floor(Math.random() * 15) + 1;
@@ -721,7 +705,6 @@
       newMathQ();
     }
 
-    // गेम 7: मेमोरी कार्ड मैच
     const memIcons = ['🍎','🎮','⭐','🚀'];
     let memCards = [], memFlipped = [], memMatches = 0, memLock = false;
     function initMemoryGame() {
@@ -732,7 +715,7 @@
       document.getElementById('memMsg').textContent = 'मिलान: 0/4';
       const board = document.getElementById('memBoard');
       board.innerHTML = '';
-      memCards.forEach((icon, i) => {
+      memCards.forEach((icon) => {
         const btn = document.createElement('button');
         btn.className = 'mem-card';
         btn.textContent = '?';
@@ -762,13 +745,11 @@
       }
     }
 
-    // गेम 8: हेड या टेल
     function flipCoin() {
       const res = Math.random() < 0.5 ? '👑 हेड (Heads)' : '🪙 टेल (Tails)';
       document.getElementById('coinMsg').textContent = res;
     }
 
-    // Instagram लिंक सेव करना
     function saveInsta() {
       const val = document.getElementById('instaInput').value.trim();
       const disp = document.getElementById('instaDisplay');
@@ -781,7 +762,6 @@
       disp.innerHTML = `मेरा Instagram: <a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">${val}</a>`;
     }
 
-    // ऑडियो / वीडियो प्लेयर
     function playLocalMedia(e) {
       const file = e.target.files[0];
       if (!file) return;
