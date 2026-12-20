@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>स्टाइलिश नाम, गेम्स और स्टडी टिप्स</title>
+  <title>स्टाइलिश नेम, गेम्स, टिप्स और मीडिया हब</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body {
@@ -13,35 +13,25 @@
       color: #f8fafc;
       min-height: 100vh;
     }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 2rem;
-      color: #38bdf8;
-    }
+    .container { max-width: 1020px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 20px; }
+    header h1 { margin: 0 0 8px; font-size: 1.8rem; color: #38bdf8; }
     .tabs {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       justify-content: center;
       flex-wrap: wrap;
       margin-bottom: 20px;
     }
     .tab-btn {
-      padding: 10px 20px;
+      padding: 10px 14px;
       border: none;
       border-radius: 25px;
       background: rgba(255,255,255,0.12);
       color: #fff;
-      font-size: 1rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: 0.25s;
+      transition: 0.2s;
     }
     .tab-btn.active, .tab-btn:hover {
       background: #38bdf8;
@@ -50,57 +40,77 @@
     }
     .section {
       display: none;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(255,255,255,0.15);
       border-radius: 16px;
       padding: 22px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.35);
     }
     .section.active { display: block; }
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .chip {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid #38bdf8;
+      color: #e0f2fe;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .chip:hover {
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+    }
     .search-box {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    input[type="text"], input[type="number"], select {
+    input[type="text"], input[type="number"], select, textarea {
       flex: 1;
-      min-width: 180px;
-      padding: 12px 14px;
+      min-width: 170px;
+      padding: 11px 14px;
       border-radius: 10px;
       border: 1px solid #334155;
       background: #0f172a;
       color: #fff;
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
+    textarea { width: 100%; min-height: 75px; resize: vertical; }
     .btn {
-      padding: 12px 20px;
+      padding: 11px 18px;
       border: none;
       border-radius: 10px;
       background: #10b981;
       color: #fff;
       font-weight: bold;
-      font-size: 1rem;
+      font-size: 0.95rem;
       cursor: pointer;
     }
     .btn:hover { background: #059669; }
-    .names-grid {
+    .names-grid, .games-grid, .links-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 14px;
+    }
+    .name-card, .game-card, .link-card, .tip-card, .media-box {
+      background: #1e293b;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
     }
     .name-card {
-      background: #1e293b;
-      padding: 12px 14px;
-      border-radius: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-    .name-card span {
-      font-size: 1.05rem;
-      word-break: break-word;
     }
     .copy-btn {
       background: #38bdf8;
@@ -113,21 +123,10 @@
       font-size: 0.85rem;
       margin-left: 8px;
     }
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-    .game-card {
-      background: #1e293b;
-      padding: 18px;
-      border-radius: 12px;
-      text-align: center;
-    }
+    .game-card { text-align: center; }
     .rps-btns button {
-      margin: 6px;
-      padding: 10px 16px;
-      font-size: 1rem;
+      margin: 5px;
+      padding: 9px 14px;
       border-radius: 8px;
       border: none;
       cursor: pointer;
@@ -135,35 +134,53 @@
       color: #0f172a;
       font-weight: bold;
     }
-    .tip-card {
-      background: #1e293b;
-      padding: 14px 16px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      border-left: 4px solid #38bdf8;
+    .tip-card { margin-bottom: 12px; border-left: 4px solid #38bdf8; }
+    .tip-card h3, .link-card h3, .media-box h3 { margin: 0 0 6px; color: #38bdf8; }
+    .tip-card p, .link-card p { margin: 0; line-height: 1.5; color: #e2e8f0; }
+    .link-card a { display: inline-block; margin-top: 8px; color: #34d399; text-decoration: none; font-weight: bold; }
+    .link-card a:hover { text-decoration: underline; }
+    .media-box { margin-bottom: 16px; }
+    video, audio { width: 100%; margin-top: 10px; border-radius: 8px; }
+    .demo-stat {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #34d399;
+      margin: 10px 0 4px;
     }
-    .tip-card h3 { margin: 0 0 6px; color: #38bdf8; }
-    .tip-card p { margin: 0; line-height: 1.5; color: #e2e8f0; }
+    .note-muted { font-size: 0.85rem; color: #94a3b8; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>⚡ स्टाइलिश नेम, गेम्स और स्टडी हब</h1>
-      <p>अपना डिज़ाइनर नाम बनाएं, मज़ेदार गेम खेलें और पढ़ाई के स्मार्ट टिप्स जानें!</p>
+      <h1>⚡ स्टाइलिश नेम, गेम्स, टिप्स और मीडिया हब</h1>
+      <p>डिज़ाइनर नाम, मिनी गेम्स, विषयवार टिप्स, YouTube डेमो काउंटर और मीडिया प्लेयर</p>
     </header>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="openTab('names', this)">✨ स्टाइलिश नाम</button>
       <button class="tab-btn" onclick="openTab('games', this)">🎮 गेम्स</button>
       <button class="tab-btn" onclick="openTab('study', this)">📚 पढ़ाई टिप्स</button>
+      <button class="tab-btn" onclick="openTab('aivideo', this)">🤖 AI वीडियो टिप्स</button>
+      <button class="tab-btn" onclick="openTab('youtube', this)">▶️ YouTube टिप्स और डेमो</button>
+      <button class="tab-btn" onclick="openTab('asktips', this)">💡 टिप्स व जानकारी</button>
+      <button class="tab-btn" onclick="openTab('links', this)">📸 Insta और साइट्स</button>
+      <button class="tab-btn" onclick="openTab('media', this)">🎵 सॉन्ग/वीडियो</button>
     </div>
 
-    <!-- स्टाइलिश नाम सेक्शन -->
+    <!-- 1. स्टाइलिश नाम -->
     <div id="names" class="section active">
-      <h2>डिज़ाइनर नाम सर्च करें (Gaming / Insta / FB / YouTube)</h2>
+      <h2>डिज़ाइनर नाम सर्च करें</h2>
+      <div class="suggestions">
+        <strong>सुझाव:</strong>
+        <button class="chip" onclick="selectSuggestion('सत्यम यादव')">सत्यम यादव</button>
+        <button class="chip" onclick="selectSuggestion('हसन बारे')">हसन बारे</button>
+        <button class="chip" onclick="selectSuggestion('हर्ष शाक्य')">हर्ष शाक्य</button>
+        <button class="chip" onclick="selectSuggestion('ऋषभ')">ऋषभ</button>
+        <button class="chip" onclick="selectSuggestion('अक्षांश शाक्य')">अक्षांश शाक्य</button>
+      </div>
       <div class="search-box">
-        <input type="text" id="nameInput" placeholder="अपना नाम लिखें (जैसे: Satyam)">
+        <input type="text" id="nameInput" value="सत्यम यादव" placeholder="अपना नाम लिखें">
         <select id="categorySelect">
           <option value="gaming">🎮 Gaming नाम</option>
           <option value="instagram">📸 Instagram नाम</option>
@@ -175,18 +192,18 @@
       <div id="namesResult" class="names-grid"></div>
     </div>
 
-    <!-- गेम्स सेक्शन -->
+    <!-- 2. गेम्स -->
     <div id="games" class="section">
       <h2>🎮 मिनी गेम्स ज़ोन</h2>
       <div class="games-grid">
         <div class="game-card">
           <h3>🔢 नंबर गेसिंग गेम</h3>
-          <p>मैंने 1 से 20 के बीच एक नंबर सोचा है। उसे पहचानिए!</p>
-          <input type="number" id="guessInput" min="1" max="20" placeholder="1-20 के बीच नंबर">
+          <p>1 से 20 के बीच सही नंबर पहचानिए!</p>
+          <input type="number" id="guessInput" min="1" max="20" placeholder="1-20 नंबर">
           <br><br>
           <button class="btn" onclick="checkGuess()">चेक करें</button>
           <button class="tab-btn" onclick="resetGuess()">नया गेम</button>
-          <p id="guessMsg" style="margin-top:12px; font-weight:bold;"></p>
+          <p id="guessMsg" style="margin-top:10px; font-weight:bold;"></p>
         </div>
 
         <div class="game-card">
@@ -197,29 +214,162 @@
             <button onclick="playRPS('पेपर')">✋ पेपर</button>
             <button onclick="playRPS('सीज़र्स')">✌️ सीज़र्स</button>
           </div>
-          <p id="rpsMsg" style="margin-top:12px; font-weight:bold;"></p>
+          <p id="rpsMsg" style="margin-top:10px; font-weight:bold;"></p>
+        </div>
+
+        <div class="game-card">
+          <h3>⚡ फास्ट क्लिक चैलेंज</h3>
+          <p>10 सेकंड में जितनी तेज़ हो सके क्लिक करें!</p>
+          <button class="btn" onclick="handleFastClick()">क्लिक करें!</button>
+          <button class="tab-btn" onclick="startClickGame()">10s शुरू करें</button>
+          <p id="clickStatus" style="margin-top:10px; font-weight:bold;">स्कोर: 0 | समय: 10s</p>
+        </div>
+
+        <div class="game-card">
+          <h3>🎨 कलर मैच गेम</h3>
+          <p>नीचे दिए गए रंग का सही नाम चुनें:</p>
+          <div id="colorBox" style="width:90px; height:45px; margin:10px auto; border-radius:8px; border:2px solid #fff;"></div>
+          <div id="colorChoices" class="rps-btns"></div>
+          <p id="colorMsg" style="margin-top:8px; font-weight:bold;"></p>
         </div>
       </div>
     </div>
 
-    <!-- पढ़ाई टिप्स सेक्शन -->
+    <!-- 3. पढ़ाई टिप्स -->
     <div id="study" class="section">
-      <h2>📚 पढ़ाई के बेहतरीन टिप्स</h2>
+      <h2>📚 पढ़ाई के टिप्स और अपनी नोट्स/टिप्स जोड़ें</h2>
+      <div class="media-box">
+        <h3>अपनी पढ़ाई की टिप लिखें</h3>
+        <div class="search-box" style="margin-bottom:8px;">
+          <input type="text" id="customTipTitle" placeholder="टिप का शीर्षक (जैसे: विज्ञान के सूत्र)">
+        </div>
+        <textarea id="customTipText" placeholder="यहाँ अपनी पढ़ाई की टिप या ज़रूरी बात लिखें..."></textarea>
+        <br><br>
+        <button class="btn" onclick="addStudyTip()">टिप जोड़ें</button>
+      </div>
+
+      <div id="studyTipsList">
+        <div class="tip-card">
+          <h3>1. 25-5 नियम (Pomodoro)</h3>
+          <p>25 मिनट बिना मोबाइल या किसी रुकावट के ध्यान से पढ़ें और 5 मिनट का छोटा ब्रेक लें।</p>
+        </div>
+        <div class="tip-card">
+          <h3>2. अपने शब्दों में नोट्स बनाएं</h3>
+          <p>पढ़ी हुई बात को अपने आसान शब्दों में लिखकर दोहराएँ—इससे याददाश्त मज़बूत होती है।</p>
+        </div>
+        <div class="tip-card">
+          <h3>3. कठिन विषय पहले पढ़ें</h3>
+          <p>जब दिमाग सबसे ज़्यादा तरोताज़ा हो, तब कठिन विषय या सवाल पहले हल करें।</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. AI वीडियो टिप्स -->
+    <div id="aivideo" class="section">
+      <h2>🤖 AI वीडियो बनाने की स्मार्ट टिप्स</h2>
       <div class="tip-card">
-        <h3>1. 25-5 नियम (Pomodoro Technique)</h3>
-        <p>25 मिनट बिना मोबाइल या किसी रुकावट के ध्यान से पढ़ें, फिर 5 मिनट का छोटा ब्रेक लें। इससे दिमाग थकता नहीं है।</p>
+        <h3>1. साफ़ और विस्तृत प्रॉम्प्ट (Prompt) लिखें</h3>
+        <p>AI वीडियो टूल को दृश्य, रोशनी, कैमरा एंगल और मूड स्पष्ट बताएं ताकि परिणाम बेहतर आए।</p>
       </div>
       <div class="tip-card">
-        <h3>2. अपने शब्दों में नोट्स बनाएं</h3>
-        <p>पढ़ी हुई चीज़ को सिर्फ़ रटने के बजाय कॉपी में अपने आसान शब्दों में लिखें। लिखकर याद करने से बातें ज़्यादा समय तक याद रहती हैं।</p>
+        <h3>2. छोटे सीन में वीडियो बनाएं</h3>
+        <p>एक ही लंबे सीन के बजाय छोटे-छोटे शॉट्स बनाएं और उन्हें जोड़कर कहानी तैयार करें।</p>
       </div>
       <div class="tip-card">
-        <h3>3. पहले कठिन विषय पढ़ें</h3>
-        <p>जब दिमाग सबसे ताज़ा हो (जैसे सुबह), तब कठिन विषय या सवाल पहले हल करें।</p>
+        <h3>3. आवाज़, सबटाइटल और गति का ध्यान रखें</h3>
+        <p>स्पष्ट ऑडियो, पढ़ने में आसान सबटाइटल और सही स्पीड वीडियो को साफ व देखने लायक बनाते हैं।</p>
+      </div>
+    </div>
+
+    <!-- 5. YouTube क्रिएटर टिप्स + डेमो सब्सक्राइबर काउंटर -->
+    <div id="youtube" class="section">
+      <h2>▶️ YouTube क्रिएटर टिप्स और सब्सक्राइबर डेमो काउंटर</h2>
+      <div class="media-box">
+        <h3>YouTube लिंक डालें (डेमो / काल्पनिक काउंटर)</h3>
+        <div class="search-box" style="margin-bottom:8px;">
+          <input type="text" id="ytLinkInput" placeholder="YouTube चैनल या वीडियो का लिंक डालें">
+          <button class="btn" onclick="startDemoCounter()">डेमो शुरू करें</button>
+          <button class="tab-btn" onclick="stopDemoCounter()">रोकें</button>
+        </div>
+        <div class="demo-stat" id="demoSubCount">डेमो सब्सक्राइबर: 1,250</div>
+        <p id="ytDemoLabel" class="note-muted">यह केवल एक काल्पनिक डेमो काउंटर है—इससे असली YouTube सब्सक्राइबर नहीं बढ़ते।</p>
+      </div>
+
+      <div class="tip-card">
+        <h3>1. एक स्पष्ट विषय (Niche) चुनें</h3>
+        <p>शुरुआत में एक ही मुख्य विषय पर वीडियो बनाएं ताकि दर्शक समझ सकें कि आपके चैनल पर क्या मिलता है।</p>
       </div>
       <div class="tip-card">
-        <h3>4. नियमित रिवीज़न करें</h3>
-        <p>जो आज पढ़ा है, उसे 24 घंटे के अंदर एक बार दोबारा ज़रूर देखें। इससे परीक्षा के समय बोझ कम होता है।</p>
+        <h3>2. पहले 10–15 सेकंड में मुख्य बात कहें</h3>
+        <p>वीडियो की शुरुआत में ही बताएं कि देखने वाले को इस वीडियो से क्या सीखने या मिलने वाला है।</p>
+      </div>
+    </div>
+
+    <!-- 6. टिप्स व जानकारी (रेडी सेक्शन) -->
+    <div id="asktips" class="section">
+      <h2>💡 टिप्स व जानकारी (तैयार सेक्शन)</h2>
+      <p class="note-muted" style="margin-top:0;">यहाँ विषय चुनें या अपना सवाल/टिप लिखें—उपलब्ध विषयों की तैयार जानकारी तुरंत दिखेगी।</p>
+      <div class="suggestions">
+        <button class="chip" onclick="showTopicTip('पढ़ाई')">पढ़ाई टिप्स</button>
+        <button class="chip" onclick="showTopicTip('कोडिंग')">कोडिंग / वेबसाइट</button>
+        <button class="chip" onclick="showTopicTip('वीडियो')">AI / वीडियो टिप्स</button>
+        <button class="chip" onclick="showTopicTip('youtube')">YouTube शुरुआत</button>
+        <button class="chip" onclick="showTopicTip('रूटीन')">दैनिक रूटीन</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="topicQueryInput" placeholder="कोई विषय या सवाल लिखें (जैसे: पढ़ाई, कोडिंग, वीडियो, youtube, रूटीन)">
+        <button class="btn" onclick="handleTopicSearch()">जानकारी देखें</button>
+      </div>
+      <div id="topicAnswerBox" class="tip-card">
+        <h3>तैयार मार्गदर्शिका</h3>
+        <p>किसी भी विषय पर क्लिक करें या ऊपर लिखकर "जानकारी देखें" दबाएं।</p>
+      </div>
+    </div>
+
+    <!-- 7. Instagram और बढ़िया वेबसाइट्स -->
+    <div id="links" class="section">
+      <h2>📸 मेरा Instagram और उपयोगी वेबसाइट्स</h2>
+      <div class="media-box">
+        <h3>अपना Instagram लिंक / यूज़रनेम जोड़ें</h3>
+        <div class="search-box" style="margin-bottom:8px;">
+          <input type="text" id="instaInput" placeholder="अपना Instagram लिंक या @username लिखें">
+          <button class="btn" onclick="saveInsta()">सेव / अपडेट करें</button>
+        </div>
+        <p id="instaDisplay">अभी कोई Instagram लिंक सेट नहीं किया गया है—ऊपर अपना लिंक डालकर सेव करें।</p>
+      </div>
+
+      <div class="links-grid">
+        <div class="link-card">
+          <h3>Pexels</h3>
+          <p>मुफ़्त फोटो और बैकग्राउंड इमेज के लिए।</p>
+          <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels खोलें →</a>
+        </div>
+        <div class="link-card">
+          <h3>MDN Web Docs</h3>
+          <p>HTML, CSS और वेब डेवलपमेंट सीखने के लिए।</p>
+          <a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">MDN खोलें →</a>
+        </div>
+        <div class="link-card">
+          <h3>Khan Academy</h3>
+          <p>गणित और विज्ञान के आसान पाठ व अभ्यास के लिए।</p>
+          <a href="https://www.khanacademy.org" target="_blank" rel="noopener noreferrer">Khan Academy खोलें →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. सॉन्ग और वीडियो -->
+    <div id="media" class="section">
+      <h2>🎵 सॉन्ग और वीडियो प्लेयर</h2>
+      <div class="media-box">
+        <h3>अपनी ऑडियो या वीडियो फ़ाइल चुनें / लिंक चलाएं</h3>
+        <p style="margin-top:0; font-size:0.92rem; color:#cbd5e1;">फ़ोन या कंप्यूटर से ऑडियो/वीडियो फ़ाइल चुनें या डायरेक्ट मीडिया लिंक डालें।</p>
+        <input type="file" id="localMediaFile" accept="audio/*,video/*" onchange="playLocalMedia(event)" style="margin-bottom:10px; color:#fff;">
+        <div class="search-box" style="margin-bottom:8px;">
+          <input type="text" id="mediaUrlInput" placeholder="सीधा .mp3 या .mp4 लिंक डालें">
+          <button class="btn" onclick="playMediaUrl()">लिंक चलाएं</button>
+        </div>
+        <audio id="audioPlayer" controls></audio>
+        <video id="videoPlayer" controls style="display:none;"></video>
       </div>
     </div>
   </div>
@@ -232,7 +382,11 @@
       btn.classList.add('active');
     }
 
-    // स्टाइलिश फ़ॉन्ट कन्वर्टर (Bold & Script styles)
+    function selectSuggestion(name) {
+      document.getElementById('nameInput').value = name;
+      generateNames();
+    }
+
     function toBold(str) {
       return str.split('').map(c => {
         const code = c.charCodeAt(0);
@@ -243,7 +397,7 @@
     }
 
     function generateNames() {
-      const raw = document.getElementById('nameInput').value.trim() || 'Gamer';
+      const raw = document.getElementById('nameInput').value.trim() || 'सत्यम यादव';
       const cat = document.getElementById('categorySelect').value;
       const bold = toBold(raw);
       const upper = raw.toUpperCase();
@@ -254,12 +408,12 @@
           `『PRO』•${raw}•`, `ツ${raw}࿐`, `亗 ${bold} 亗`, `乂 ${raw} 乂`
         ],
         instagram: [
-          `✨_${raw}_✨`, `♡ ${bold} ♡`, `Official_${raw}_2026`, `°•.${raw}.•°`,
-          `Itz_${raw}_Here`, `Mr/Ms.${raw}ツ`, `♛ ${bold} ♛`, `${raw}_Vibes_💫`
+          `✨_${raw}_✨`, `♡ ${bold} ♡`, `Official_${raw}`, `°•.${raw}.•°`,
+          `Itz_${raw}`, `♛ ${bold} ♛`, `${raw}_Vibes_💫`, `✦ ${raw} ✦`
         ],
         youtube: [
           `${bold} Gaming`, `${raw} Official YT`, `▶ ${raw} Vlogs`, `★ ${raw} Zone ★`,
-          `The ${bold} Show`, `${raw} Tech & Fun`, `⚡ ${raw} Live`, `${raw} Creator`
+          `The ${bold} Channel`, `${raw} Fun & Tech`, `⚡ ${raw} Live`, `${raw} Studio`
         ],
         facebook: [
           `♛ ${raw} ♛`, `•●${bold}●•`, `★ ${raw} Star ★`, `༺${raw}༻`,
@@ -288,39 +442,219 @@
       });
     }
 
-    // नंबर गेसिंग गेम
+    // पढ़ाई की नई टिप जोड़ना
+    function addStudyTip() {
+      const titleInput = document.getElementById('customTipTitle');
+      const textInput = document.getElementById('customTipText');
+      const title = titleInput.value.trim() || 'मेरी पढ़ाई टिप';
+      const text = textInput.value.trim();
+      if (!text) return;
+
+      const list = document.getElementById('studyTipsList');
+      const card = document.createElement('div');
+      card.className = 'tip-card';
+      const h3 = document.createElement('h3');
+      h3.textContent = `★ ${title}`;
+      const p = document.createElement('p');
+      p.textContent = text;
+      card.appendChild(h3);
+      card.appendChild(p);
+      list.prepend(card);
+
+      titleInput.value = '';
+      textInput.value = '';
+    }
+
+    // YouTube डेमो सब्सक्राइबर काउंटर
+    let demoSubs = 1250;
+    let demoInterval = null;
+    function startDemoCounter() {
+      const linkVal = document.getElementById('ytLinkInput').value.trim();
+      document.getElementById('ytDemoLabel').textContent =
+        (linkVal ? `लिंक: ${linkVal} — ` : '') + 'डेमो / काल्पनिक काउंटर चल रहा है (असली सब्सक्राइबर नहीं)।';
+      clearInterval(demoInterval);
+      demoInterval = setInterval(() => {
+        demoSubs += Math.floor(Math.random() * 3) + 1;
+        document.getElementById('demoSubCount').textContent = `डेमो सब्सक्राइबर: ${demoSubs.toLocaleString('hi-IN')}`;
+      }, 1500);
+    }
+    function stopDemoCounter() {
+      clearInterval(demoInterval);
+      document.getElementById('ytDemoLabel').textContent = 'डेमो काउंटर रोका गया (असली सब्सक्राइबर नहीं)।';
+    }
+
+    // रेडी टिप्स व जानकारी सेक्शन
+    const topicGuides = {
+      'पढ़ाई': {
+        title: 'पढ़ाई टिप्स',
+        body: 'छोटे लक्ष्य बनाएं, 25–30 मिनट फोकस से पढ़ें, कठिन हिस्से को पहले हल करें और पढ़ी हुई बात अपने शब्दों में लिखकर दोहराएँ।'
+      },
+      'कोडिंग': {
+        title: 'कोडिंग और वेबसाइट टिप्स',
+        body: 'HTML से ढाँचा, CSS से डिज़ाइन और JavaScript से इंटरैक्शन बनता है। पहले एक छोटा पेज बनाएं, फिर एक-एक करके नए फीचर जोड़ें।'
+      },
+      'वीडियो': {
+        title: 'AI और वीडियो टिप्स',
+        body: 'साफ़ दृश्य, सही रोशनी/मूड और छोटे सीन के साथ स्क्रिप्ट तैयार रखें। अंतिम वीडियो में आवाज़ और सबटाइटल पर ध्यान दें।'
+      },
+      'youtube': {
+        title: 'YouTube क्रिएटर टिप्स',
+        body: 'एक स्पष्ट विषय चुनें, वीडियो की शुरुआत में मुख्य बात रखें, साफ़ थंबनेल व शीर्षक बनाएं और नियमित रूप से सीखते हुए सुधार करें।'
+      },
+      'रूटीन': {
+        title: 'दैनिक रूटीन टिप्स',
+        body: 'सोने-जागने का समय लगभग एक जैसा रखें, स्क्रीन टाइम पर संतुलन रखें, और पढ़ाई व आराम दोनों के लिए तय समय निकालें।'
+      }
+    };
+
+    function showTopicTip(key) {
+      const item = topicGuides[key] || topicGuides['पढ़ाई'];
+      document.getElementById('topicAnswerBox').innerHTML = `<h3>${item.title}</h3><p>${item.body}</p>`;
+    }
+
+    function handleTopicSearch() {
+      const q = document.getElementById('topicQueryInput').value.trim().toLowerCase();
+      if (!q) { showTopicTip('पढ़ाई'); return; }
+      if (q.includes('कोड') || q.includes('वेब') || q.includes('html') || q.includes('css')) return showTopicTip('कोडिंग');
+      if (q.includes('वीडियो') || q.includes('ai') || q.includes('एआई')) return showTopicTip('वीडियो');
+      if (q.includes('youtube') || q.includes('यूट्यूब') || q.includes('चैनल')) return showTopicTip('youtube');
+      if (q.includes('रूटीन') || q.includes('समय') || q.includes('नींद')) return showTopicTip('रूटीन');
+      if (q.includes('पढ़ाई') || q.includes('exam') || q.includes('नोट्स')) return showTopicTip('पढ़ाई');
+
+      document.getElementById('topicAnswerBox').innerHTML = `
+        <h3>"${document.getElementById('topicQueryInput').value.trim()}" के लिए सामान्य मार्गदर्शन</h3>
+        <p>इस विषय पर सबसे पहले मूल बातें समझें, विश्वसनीय स्रोतों से उदाहरण देखें, और छोटा अभ्यास करके देखें। ऊपर दिए गए बटन से पढ़ाई, कोडिंग, वीडियो, YouTube या रूटीन की तैयार टिप्स भी देखी जा सकती हैं।</p>
+      `;
+    }
+
+    // गेम 1: नंबर गेसिंग
     let secretNum = Math.floor(Math.random() * 20) + 1;
     function checkGuess() {
       const val = parseInt(document.getElementById('guessInput').value);
       const msg = document.getElementById('guessMsg');
-      if (isNaN(val)) { msg.textContent = 'कृपया 1 से 20 के बीच कोई नंबर लिखें।'; return; }
-      if (val === secretNum) msg.textContent = `🎉 बधाई हो! सही नंबर ${secretNum} ही था!`;
+      if (isNaN(val)) { msg.textContent = '1 से 20 के बीच नंबर लिखें।'; return; }
+      if (val === secretNum) msg.textContent = `🎉 सही! नंबर ${secretNum} ही था!`;
       else if (val < secretNum) msg.textContent = 'थोड़ा बड़ा नंबर सोचो!';
       else msg.textContent = 'थोड़ा छोटा नंबर सोचो!';
     }
     function resetGuess() {
       secretNum = Math.floor(Math.random() * 20) + 1;
       document.getElementById('guessInput').value = '';
-      document.getElementById('guessMsg').textContent = 'नया गेम शुरू! 1 से 20 के बीच नंबर डालें।';
+      document.getElementById('guessMsg').textContent = 'नया गेम शुरू!';
     }
 
-    // रॉक-पेपर-सीज़र्स गेम
+    // गेम 2: रॉक-पेपर-सीज़र्स
     function playRPS(user) {
       const choices = ['रॉक', 'पेपर', 'सीज़र्स'];
       const comp = choices[Math.floor(Math.random() * 3)];
-      let result = '';
-      if (user === comp) result = 'ड्रॉ! दोनों ने एक ही चुना।';
-      else if (
-        (user === 'रॉक' && comp === 'सीज़र्स') ||
-        (user === 'पेपर' && comp === 'रॉक') ||
-        (user === 'सीज़र्स' && comp === 'पेपर')
-      ) result = '🎉 आप जीत गए!';
-      else result = 'कंप्यूटर जीत गया, फिर से कोशिश करें!';
-      document.getElementById('rpsMsg').textContent = `आपने चुना: ${user} | कंप्यूटर ने चुना: ${comp} — ${result}`;
+      let res = user === comp ? 'ड्रॉ!' :
+        ((user === 'रॉक' && comp === 'सीज़र्स') || (user === 'पेपर' && comp === 'रॉक') || (user === 'सीज़र्स' && comp === 'पेपर'))
+        ? '🎉 आप जीत गए!' : 'कंप्यूटर जीता!';
+      document.getElementById('rpsMsg').textContent = `आप: ${user} | कंप्यूटर: ${comp} — ${res}`;
     }
 
-    // पेज खुलते ही एक उदाहरण दिखाएं
+    // गेम 3: फास्ट क्लिक
+    let clicks = 0, timerId = null, gameRunning = false;
+    function startClickGame() {
+      clearInterval(timerId);
+      clicks = 0;
+      let timeLeft = 10;
+      gameRunning = true;
+      document.getElementById('clickStatus').textContent = `स्कोर: 0 | समय: ${timeLeft}s`;
+      timerId = setInterval(() => {
+        timeLeft--;
+        document.getElementById('clickStatus').textContent = `स्कोर: ${clicks} | समय: ${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          gameRunning = false;
+          document.getElementById('clickStatus').textContent = `⏱️ समय खत्म! कुल स्कोर: ${clicks}`;
+        }
+      }, 1000);
+    }
+    function handleFastClick() {
+      if (!gameRunning) startClickGame();
+      clicks++;
+      document.getElementById('clickStatus').textContent = `स्कोर: ${clicks}`;
+    }
+
+    // गेम 4: कलर मैच
+    const colors = [
+      { name: 'लाल', hex: '#ef4444' },
+      { name: 'नीला', hex: '#3b82f6' },
+      { name: 'हरा', hex: '#22c55e' },
+      { name: 'पीला', hex: '#eab308' }
+    ];
+    let currentColor = colors[0];
+    function setupColorGame() {
+      currentColor = colors[Math.floor(Math.random() * colors.length)];
+      document.getElementById('colorBox').style.background = currentColor.hex;
+      const box = document.getElementById('colorChoices');
+      box.innerHTML = '';
+      colors.forEach(c => {
+        const b = document.createElement('button');
+        b.textContent = c.name;
+        b.onclick = () => {
+          document.getElementById('colorMsg').textContent =
+            c.name === currentColor.name ? '✅ बिल्कुल सही!' : `❌ यह ${currentColor.name} था।`;
+          setupColorGame();
+        };
+        box.appendChild(b);
+      });
+    }
+
+    // Instagram लिंक सेव करना
+    function saveInsta() {
+      const val = document.getElementById('instaInput').value.trim();
+      const disp = document.getElementById('instaDisplay');
+      if (!val) {
+        disp.textContent = 'कृपया लिंक या यूज़रनेम लिखें।';
+        return;
+      }
+      const cleanHandle = val.replace(/^@/, '');
+      const url = val.startsWith('http') ? val : `https://www.instagram.com/${encodeURIComponent(cleanHandle)}/`;
+      disp.innerHTML = `मेरा Instagram: <a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">${val}</a>`;
+    }
+
+    // ऑडियो / वीडियो प्लेयर
+    function playLocalMedia(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const audio = document.getElementById('audioPlayer');
+      const video = document.getElementById('videoPlayer');
+      if (file.type.startsWith('video/')) {
+        audio.style.display = 'none';
+        video.style.display = 'block';
+        video.src = url;
+        video.play();
+      } else {
+        video.style.display = 'none';
+        audio.style.display = 'block';
+        audio.src = url;
+        audio.play();
+      }
+    }
+
+    function playMediaUrl() {
+      const url = document.getElementById('mediaUrlInput').value.trim();
+      if (!url) return;
+      const audio = document.getElementById('audioPlayer');
+      const video = document.getElementById('videoPlayer');
+      if (url.toLowerCase().includes('.mp4') || url.toLowerCase().includes('video')) {
+        audio.style.display = 'none';
+        video.style.display = 'block';
+        video.src = url;
+        video.play();
+      } else {
+        video.style.display = 'none';
+        audio.style.display = 'block';
+        audio.src = url;
+        audio.play();
+      }
+    }
+
     generateNames();
+    setupColorGame();
   </script>
 </body>
 </html>
