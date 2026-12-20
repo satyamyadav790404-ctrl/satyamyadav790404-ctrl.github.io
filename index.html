@@ -1,321 +1,237 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BLACK GAME - Creator Hub</title>
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#080c12;color:white}
-header{background:#101923;padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #00ff88}
-.logo{font-size:23px;color:#00ff88;font-weight:bold}
-button{cursor:pointer}
-.menu{background:#00ff88;padding:10px;border:0;border-radius:8px;font-weight:bold}
-nav{display:none;background:#14202b;padding:15px}
-nav a{display:block;color:white;text-decoration:none;padding:12px;border-bottom:1px solid #333}
-.hero{text-align:center;padding:55px 15px;background:linear-gradient(130deg,#06372a,#15152d)}
-.hero h1{font-size:35px;color:#00ff88;margin-bottom:15px}
-.container{max-width:1100px;margin:auto;padding:20px 15px}
-.title{color:#00ff88;margin:30px 0 20px;font-size:25px}
-.box{background:#121e2a;padding:22px;border-radius:15px;margin-bottom:20px;border:1px solid #294047}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#16232f;padding:20px;border-radius:14px;border:1px solid #31424b}
-.card h3{color:#00ff88;margin-bottom:12px}
-.card p{color:#ccc;line-height:1.6}
-.btn{background:#00ff88;color:black;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;margin-top:12px}
-input,select{width:100%;padding:13px;margin:10px 0;background:#0b141d;color:white;border:1px solid #00ff88;border-radius:8px}
-.ad{border:1px dashed #777;padding:25px;text-align:center;color:#aaa;margin:25px 0;border-radius:12px}
-.result{margin-top:15px;line-height:1.8;overflow-wrap:anywhere}
-footer{text-align:center;padding:30px;background:#101923;color:#aaa;margin-top:40px;line-height:2}
-.hidden{display:none}
-.small{font-size:13px;color:#aaa;line-height:1.6}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satyam Yadav — पढ़ाई, टूल्स और मिनी गेम्स</title>
+  <!-- यहाँ अपना google-site-verification मेटा टैग रखें -->
+  <style>
+    :root {
+      --bg: #0b1628;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --brand: #1d4ed8;
+      --brand-2: #0f172a;
+      --border: #e2e8f0;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
+      background: #f1f5f9;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .topbar {
+      background: #071020;
+      color: #e2e8f0;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .topbar-pill {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #0b1e3d 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 28px 18px 36px;
+      text-align: center;
+    }
+    .brand-title {
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 12px;
+    }
+    nav.nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    nav.nav button {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    nav.nav button.active, nav.nav button:hover {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 10px; }
+    .hero p { max-width: 680px; margin: 0 auto 18px; color: #e2e8f0; }
+    .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .cta:hover { background: var(--accent-dark); color: #fff; }
+    main { max-width: 1020px; margin: -18px auto 40px; padding: 0 14px; }
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      margin-bottom: 18px;
+    }
+    .panel.active { display: block; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 10px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: var(--ok);
+      margin-bottom: 8px;
+    }
+    .btn {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn.secondary { background: #334155; }
+    .tool-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-top: 6px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .game-arena {
+      margin-top: 12px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .game-stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+    .tap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 360px;
+      margin-top: 10px;
+    }
+    .tap-cell {
+      height: 76px;
+      border-radius: 12px;
+      border: none;
+      background: #1e293b;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tap-cell.target { background: var(--accent); color: #0f172a; }
+    footer {
+      text-align: center;
+      padding: 22px 14px 36px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
 </head>
-
 <body>
-
-<header>
-<div class="logo">🎮 BLACK GAME</div>
-<button class="menu" onclick="toggleMenu()">☰ MENU</button>
-</header>
-
-<nav id="nav">
-<a href="#home">Home</a>
-<a href="#games">Games</a>
-<a href="#growth">Growth Tracker</a>
-<a href="#share">Share Your ID</a>
-<a href="#ideas">Creator Ideas</a>
-</nav>
-
-<section class="hero" id="home">
-<h1>WELCOME TO BLACK GAME</h1>
-<p>Gaming | Social Media Growth | Creator Community</p>
-<p>खेलो, सीखो और अपना Creator Network बनाओ!</p>
-</section>
-
-<div class="container">
-
-<!-- GAMES -->
-
-<section id="games">
-<h2 class="title">🎮 GAMING ZONE</h2>
-
-<div class="grid">
-<div class="box">
-<h2>🔥 BIG GAME</h2>
-<p>बड़े गेम्स और नए चैलेंज का सेक्शन।</p>
-<button class="btn" onclick="alert('Big Games Coming Soon!')">OPEN BIG GAME</button>
-</div>
-
-<div class="box">
-<h2>🕹️ SMALL GAME</h2>
-<p>मजेदार छोटे गेम खेलें।</p>
-<button class="btn" onclick="smallGame()">PLAY GAME</button>
-<div id="gameResult" class="result"></div>
-</div>
-</div>
-</section>
-
-<div class="ad">
-<h3>ADVERTISEMENT</h3>
-<p>Approved Advertisement Space</p>
-</div>
-
-<!-- GROWTH TRACKER -->
-
-<section id="growth">
-<h2 class="title">📊 SOCIAL MEDIA GROWTH TRACKER</h2>
-
-<div class="box">
-<h3>अपना सोशल मीडिया अकाउंट चेक करें</h3>
-
-<select id="platform">
-<option value="Instagram">Instagram</option>
-<option value="YouTube">YouTube</option>
-<option value="Facebook">Facebook</option>
-</select>
-
-<input id="profileLink" placeholder="अपनी Profile या Channel Link डालें">
-
-<button class="btn" onclick="trackProfile()">CHECK PROFILE</button>
-
-<div id="trackResult" class="result"></div>
-
-<p class="small">
-नोट: वास्तविक Followers और Views दिखाने के लिए संबंधित प्लेटफॉर्म की अधिकृत API और अनुमति जरूरी है।
-</p>
-</div>
-</section>
-
-<!-- SHARE ID -->
-
-<section id="share">
-<h2 class="title">🔗 SHARE YOUR SOCIAL ID</h2>
-
-<div class="box">
-<h3>अपनी ID कम्युनिटी के साथ शेयर करें</h3>
-
-<select id="sharePlatform">
-<option>Instagram</option>
-<option>YouTube</option>
-<option>Facebook</option>
-</select>
-
-<input id="shareName" placeholder="अपना नाम या Creator Name">
-<input id="shareLink" placeholder="अपनी Profile Link डालें">
-
-<button class="btn" onclick="shareProfile()">SHARE MY ID</button>
-
-<div id="shareResult" class="result"></div>
-</div>
-
-<h3 class="title">🌍 COMMUNITY SHARED PROFILES</h3>
-
-<div id="profileList" class="grid"></div>
-</section>
-
-<!-- IDEAS -->
-
-<section id="ideas">
-<h2 class="title">💡 CREATOR IDEAS</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>📸 INSTAGRAM IDEAS</h3>
-<p>
-1. Funny Reels<br>
-2. AI Animal Stories<br>
-3. Motivation Reels<br>
-4. Educational Reels<br>
-5. Trending Topics<br>
-6. Behind The Scenes
-</p>
-</div>
-
-<div class="card">
-<h3>▶️ YOUTUBE IDEAS</h3>
-<p>
-1. AI Stories<br>
-2. YouTube Shorts<br>
-3. Facts Videos<br>
-4. Cartoon Comedy<br>
-5. Educational Videos<br>
-6. Mystery Stories
-</p>
-</div>
-
-<div class="card">
-<h3>📘 FACEBOOK IDEAS</h3>
-<p>
-1. Facebook Reels<br>
-2. Funny Videos<br>
-3. Emotional Stories<br>
-4. Village Life Videos<br>
-5. AI Animation<br>
-6. Knowledge Posts
-</p>
-</div>
-
-</div>
-</section>
-
-<div class="ad">
-<h3>ADVERTISEMENT</h3>
-<p>Advertisement Network Code Space</p>
-</div>
-
-</div>
-
-<footer>
-<h2 style="color:#00ff88">BLACK GAME</h2>
-<p>Gaming | Social Media | Creator Community</p>
-<p>© 2026 BLACK GAME</p>
-</footer>
-
-<script>
-
-function toggleMenu(){
-let n=document.getElementById("nav");
-n.style.display=n.style.display==="block"?"none":"block";
-}
-
-function smallGame(){
-let n=Math.floor(Math.random()*5)+1;
-let a=prompt("1 से 5 के बीच नंबर चुनें");
-let r=document.getElementById("gameResult");
-r.innerHTML=Number(a)===n?"🎉 सही जवाब!":"फिर कोशिश करें! सही नंबर था "+n;
-}
-
-function trackProfile(){
-
-let platform=document.getElementById("platform").value;
-let link=document.getElementById("profileLink").value.trim();
-let result=document.getElementById("trackResult");
-
-if(!link){
-result.innerHTML="कृपया अपनी Profile Link डालें।";
-return;
-}
-
-try{
-let url=new URL(link);
-if(url.protocol!=="https:" || !url.hostname){
-throw new Error("Invalid URL");
-}
-}catch(e){
-result.innerHTML="कृपया सही HTTPS Profile Link डालें।";
-return;
-}
-
-result.innerHTML=`
-<h3>✅ Profile Link Submitted</h3>
-<p>Platform: ${platform}</p>
-<p><a href="${escapeHTML(link)}" target="_blank" rel="noopener" style="color:#00ff88">OPEN PROFILE</a></p>
-<p>वास्तविक Followers और Views देखने के लिए आधिकारिक API कनेक्शन जरूरी है।</p>
-`;
-}
-
-function escapeHTML(str){
-return str.replace(/[&<>"']/g,function(m){
-return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
-});
-}
-
-function shareProfile(){
-
-let name=document.getElementById("shareName").value.trim();
-let platform=document.getElementById("sharePlatform").value;
-let link=document.getElementById("shareLink").value.trim();
-
-if(!name || !link){
-alert("नाम और Profile Link दोनों डालें।");
-return;
-}
-
-try{
-let url=new URL(link);
-if(url.protocol!=="https:") throw new Error();
-}catch(e){
-alert("सही HTTPS लिंक डालें।");
-return;
-}
-
-let profiles=JSON.parse(localStorage.getItem("blackProfiles")||"[]");
-
-profiles.push({
-name:name,
-platform:platform,
-link:link
-});
-
-localStorage.setItem("blackProfiles",JSON.stringify(profiles));
-
-document.getElementById("shareName").value="";
-document.getElementById("shareLink").value="";
-
-showProfiles();
-document.getElementById("shareResult").innerText="आपकी ID इस ब्राउज़र में जोड़ दी गई है!";
-}
-
-function showProfiles(){
-
-let profiles=JSON.parse(localStorage.getItem("blackProfiles")||"[]");
-let area=document.getElementById("profileList");
-
-area.innerHTML="";
-
-profiles.slice().reverse().forEach(p=>{
-
-let card=document.createElement("div");
-card.className="card";
-
-let h=document.createElement("h3");
-h.textContent=p.name;
-
-let platform=document.createElement("p");
-platform.textContent=p.platform;
-
-let a=document.createElement("a");
-a.href=p.link;
-a.target="_blank";
-a.rel="noopener";
-a.textContent="VIEW PROFILE";
-a.style.color="#00ff88";
-
-card.appendChild(h);
-card.appendChild(platform);
-card.appendChild(a);
-area.appendChild(card);
-
-});
-
-}
-
-showProfiles();
-
-</script>
-
-</body>
-</html>
+  <!-- ऊपर का भरा हुआ हाइलाइट बॉक्स -->
+  <div class="topbar">
+    <span class="topbar-pill" id="dailyTip">आज का लक्ष्य: 5 सवाल रोज़ हल करें + 60-सेकंड गेम से स्पीड जांचें</span>
+    <button class="btn secondary" style="padding:5px 10px;font-size:0.82rem;" onclick="nextTip()">नया टिप</button>
+  </div>
+
+  <header class="hero">
+    <div class="brand-title">SATYAM YADAV</div>
+    <nav class="nav" aria-label="मुख्य नेविगेशन">
+      <button class="active" data-tab="study" onclick="switchTab('study', this)">पढ़ाई</button>
+      <button data-tab="tools" onclick="switchTab('tools', this)">फ़्री टूल्स</button>
+      <button data-tab="games" onclick="switchTab('games', this)">गेम्स</button>
+      <button data-tab="creator" onclick="switchTab('creator', this)">क्रिएटर</button>
+      <button data-tab="support" onclick="switchTab('support', this)">सहयोग</button>
+    </nav>
+    <h1>आपकी मेहनत, आपकी अगली सफलता।</h1>
+    <p>यहाँ कोई “Coming Soon” अटका नहीं है—हर सेक्शन, कैलकुलेटर और मिनी-गेम सीधे खुलता और काम करता है।</p>
+    <button class="cta" onclick="switchTab('games', document.querySelector('[data-tab=games]'))">अभी गेम खेलें</button>
+  </header>
+
+  <main>
+    <!-- पढ़ाई -->
+    <section id="study" class="panel active">
+      <div class="section-head">
+        <h2>📚 सीखने के संसाधन (लाइव)</h2>
+        <span class="badge">तैयार</span>
+      </div>
+      <div class="grid">
+        <div class
