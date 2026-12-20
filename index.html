@@ -1,116 +1,326 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>सत्यम यादव हब — स्टाइलिश नेम, टूल्स और गेम्स</title>
-  <!-- यहाँ अपना google-site-verification मेटा टैग रखें -->
-  <style>
-    :root {
-      --bg: #071020;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --accent: #f59e0b;
-      --accent-dark: #d97706;
-      --brand: #1d4ed8;
-      --border: #e2e8f0;
-      --ok: #15803d;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
-      background: #f1f5f9;
-      color: var(--ink);
-      line-height: 1.55;
-    }
-    .topbar {
-      background: var(--bg);
-      color: #e2e8f0;
-      padding: 10px 16px;
-      font-size: 0.9rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-    }
-    .topbar-pill {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fde68a;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    header.hero {
-      background: linear-gradient(135deg, #0b1e3d 0%, #1d4ed8 100%);
-      color: #fff;
-      padding: 26px 16px 34px;
-      text-align: center;
-    }
-    .brand-title {
-      font-size: 1.25rem;
-      letter-spacing: 0.04em;
-      font-weight: 900;
-      color: #fde68a;
-      margin-bottom: 12px;
-    }
-    nav.nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    nav.nav button {
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.94rem;
-    }
-    nav.nav button.active, nav.nav button:hover {
-      background: var(--accent);
-      color: #0f172a;
-      border-color: var(--accent);
-    }
-    .hero h1 { font-
-<!DOCTYPE html>
-<html lang="hi">
-<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>मेरी वेबसाइट</title>
+  <title>स्टाइलिश नाम, गेम्स और स्टडी टिप्स</title>
   <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body {
       margin: 0;
-      padding: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #0f172a, #1e293b, #0f766e);
+      color: #f8fafc;
       min-height: 100vh;
-      /* नीचे अपनी Pexels इमेज का डायरेक्ट लिंक या फ़ाइल का नाम (जैसे 'nature.jpg') डालें */
-      background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url('यहाँ_इमेज_का_लिंक_डालें');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      font-family: sans-serif;
-      color: #ffffff;
     }
-
-    .content {
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    header {
       text-align: center;
-      padding: 120px 20px;
+      margin-bottom: 20px;
     }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      color: #38bdf8;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+    }
+    .section {
+      display: none;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+    .section.active { display: block; }
+    .search-box {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    input[type="text"], input[type="number"], select {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #fff;
+      font-size: 1rem;
+    }
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #10b981;
+      color: #fff;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .btn:hover { background: #059669; }
+    .names-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .name-card {
+      background: #1e293b;
+      padding: 12px 14px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .name-card span {
+      font-size: 1.05rem;
+      word-break: break-word;
+    }
+    .copy-btn {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.85rem;
+      margin-left: 8px;
+    }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .game-card {
+      background: #1e293b;
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .rps-btns button {
+      margin: 6px;
+      padding: 10px 16px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+    }
+    .tip-card {
+      background: #1e293b;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border-left: 4px solid #38bdf8;
+    }
+    .tip-card h3 { margin: 0 0 6px; color: #38bdf8; }
+    .tip-card p { margin: 0; line-height: 1.5; color: #e2e8f0; }
   </style>
 </head>
 <body>
-  <div class="content">
-    <h1>मेरी वेबसाइट में आपका स्वागत है</h1>
-    <p>प्राकृतिक लैंडस्केप बैकग्राउंड के साथ साफ़ और आकर्षक डिज़ाइन।</p>
+  <div class="container">
+    <header>
+      <h1>⚡ स्टाइलिश नेम, गेम्स और स्टडी हब</h1>
+      <p>अपना डिज़ाइनर नाम बनाएं, मज़ेदार गेम खेलें और पढ़ाई के स्मार्ट टिप्स जानें!</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('names', this)">✨ स्टाइलिश नाम</button>
+      <button class="tab-btn" onclick="openTab('games', this)">🎮 गेम्स</button>
+      <button class="tab-btn" onclick="openTab('study', this)">📚 पढ़ाई टिप्स</button>
+    </div>
+
+    <!-- स्टाइलिश नाम सेक्शन -->
+    <div id="names" class="section active">
+      <h2>डिज़ाइनर नाम सर्च करें (Gaming / Insta / FB / YouTube)</h2>
+      <div class="search-box">
+        <input type="text" id="nameInput" placeholder="अपना नाम लिखें (जैसे: Satyam)">
+        <select id="categorySelect">
+          <option value="gaming">🎮 Gaming नाम</option>
+          <option value="instagram">📸 Instagram नाम</option>
+          <option value="youtube">▶️ YouTube चैनल नाम</option>
+          <option value="facebook">📘 Facebook नाम</option>
+        </select>
+        <button class="btn" onclick="generateNames()">नाम बनाएं</button>
+      </div>
+      <div id="namesResult" class="names-grid"></div>
+    </div>
+
+    <!-- गेम्स सेक्शन -->
+    <div id="games" class="section">
+      <h2>🎮 मिनी गेम्स ज़ोन</h2>
+      <div class="games-grid">
+        <div class="game-card">
+          <h3>🔢 नंबर गेसिंग गेम</h3>
+          <p>मैंने 1 से 20 के बीच एक नंबर सोचा है। उसे पहचानिए!</p>
+          <input type="number" id="guessInput" min="1" max="20" placeholder="1-20 के बीच नंबर">
+          <br><br>
+          <button class="btn" onclick="checkGuess()">चेक करें</button>
+          <button class="tab-btn" onclick="resetGuess()">नया गेम</button>
+          <p id="guessMsg" style="margin-top:12px; font-weight:bold;"></p>
+        </div>
+
+        <div class="game-card">
+          <h3>✊ रॉक-पेपर-सीज़र्स</h3>
+          <p>कंप्यूटर के खिलाफ अपनी चाल चुनें:</p>
+          <div class="rps-btns">
+            <button onclick="playRPS('रॉक')">✊ रॉक</button>
+            <button onclick="playRPS('पेपर')">✋ पेपर</button>
+            <button onclick="playRPS('सीज़र्स')">✌️ सीज़र्स</button>
+          </div>
+          <p id="rpsMsg" style="margin-top:12px; font-weight:bold;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- पढ़ाई टिप्स सेक्शन -->
+    <div id="study" class="section">
+      <h2>📚 पढ़ाई के बेहतरीन टिप्स</h2>
+      <div class="tip-card">
+        <h3>1. 25-5 नियम (Pomodoro Technique)</h3>
+        <p>25 मिनट बिना मोबाइल या किसी रुकावट के ध्यान से पढ़ें, फिर 5 मिनट का छोटा ब्रेक लें। इससे दिमाग थकता नहीं है।</p>
+      </div>
+      <div class="tip-card">
+        <h3>2. अपने शब्दों में नोट्स बनाएं</h3>
+        <p>पढ़ी हुई चीज़ को सिर्फ़ रटने के बजाय कॉपी में अपने आसान शब्दों में लिखें। लिखकर याद करने से बातें ज़्यादा समय तक याद रहती हैं।</p>
+      </div>
+      <div class="tip-card">
+        <h3>3. पहले कठिन विषय पढ़ें</h3>
+        <p>जब दिमाग सबसे ताज़ा हो (जैसे सुबह), तब कठिन विषय या सवाल पहले हल करें।</p>
+      </div>
+      <div class="tip-card">
+        <h3>4. नियमित रिवीज़न करें</h3>
+        <p>जो आज पढ़ा है, उसे 24 घंटे के अंदर एक बार दोबारा ज़रूर देखें। इससे परीक्षा के समय बोझ कम होता है।</p>
+      </div>
+    </div>
   </div>
+
+  <script>
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // स्टाइलिश फ़ॉन्ट कन्वर्टर (Bold & Script styles)
+    function toBold(str) {
+      return str.split('').map(c => {
+        const code = c.charCodeAt(0);
+        if (code >= 65 && code <= 90) return String.fromCodePoint(code + 119743);
+        if (code >= 97 && code <= 122) return String.fromCodePoint(code + 119737);
+        return c;
+      }).join('');
+    }
+
+    function generateNames() {
+      const raw = document.getElementById('nameInput').value.trim() || 'Gamer';
+      const cat = document.getElementById('categorySelect').value;
+      const bold = toBold(raw);
+      const upper = raw.toUpperCase();
+
+      const styles = {
+        gaming: [
+          `꧁༒${raw}༒꧂`, `⚡${bold}_OP⚡`, `☠ ${upper} ☠`, `★彡[${raw}]彡★`,
+          `『PRO』•${raw}•`, `ツ${raw}࿐`, `亗 ${bold} 亗`, `乂 ${raw} 乂`
+        ],
+        instagram: [
+          `✨_${raw}_✨`, `♡ ${bold} ♡`, `Official_${raw}_2026`, `°•.${raw}.•°`,
+          `Itz_${raw}_Here`, `Mr/Ms.${raw}ツ`, `♛ ${bold} ♛`, `${raw}_Vibes_💫`
+        ],
+        youtube: [
+          `${bold} Gaming`, `${raw} Official YT`, `▶ ${raw} Vlogs`, `★ ${raw} Zone ★`,
+          `The ${bold} Show`, `${raw} Tech & Fun`, `⚡ ${raw} Live`, `${raw} Creator`
+        ],
+        facebook: [
+          `♛ ${raw} ♛`, `•●${bold}●•`, `★ ${raw} Star ★`, `༺${raw}༻`,
+          `The_Real_${raw}`, `♥ ${raw} ♥`, `✿ ${bold} ✿`, `彡 ${raw} 彡`
+        ]
+      };
+
+      const container = document.getElementById('namesResult');
+      container.innerHTML = '';
+      styles[cat].forEach(styled => {
+        const card = document.createElement('div');
+        card.className = 'name-card';
+        const span = document.createElement('span');
+        span.textContent = styled;
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.textContent = 'Copy';
+        btn.onclick = () => {
+          navigator.clipboard.writeText(styled);
+          btn.textContent = 'Copied!';
+          setTimeout(() => btn.textContent = 'Copy', 1200);
+        };
+        card.appendChild(span);
+        card.appendChild(btn);
+        container.appendChild(card);
+      });
+    }
+
+    // नंबर गेसिंग गेम
+    let secretNum = Math.floor(Math.random() * 20) + 1;
+    function checkGuess() {
+      const val = parseInt(document.getElementById('guessInput').value);
+      const msg = document.getElementById('guessMsg');
+      if (isNaN(val)) { msg.textContent = 'कृपया 1 से 20 के बीच कोई नंबर लिखें।'; return; }
+      if (val === secretNum) msg.textContent = `🎉 बधाई हो! सही नंबर ${secretNum} ही था!`;
+      else if (val < secretNum) msg.textContent = 'थोड़ा बड़ा नंबर सोचो!';
+      else msg.textContent = 'थोड़ा छोटा नंबर सोचो!';
+    }
+    function resetGuess() {
+      secretNum = Math.floor(Math.random() * 20) + 1;
+      document.getElementById('guessInput').value = '';
+      document.getElementById('guessMsg').textContent = 'नया गेम शुरू! 1 से 20 के बीच नंबर डालें।';
+    }
+
+    // रॉक-पेपर-सीज़र्स गेम
+    function playRPS(user) {
+      const choices = ['रॉक', 'पेपर', 'सीज़र्स'];
+      const comp = choices[Math.floor(Math.random() * 3)];
+      let result = '';
+      if (user === comp) result = 'ड्रॉ! दोनों ने एक ही चुना।';
+      else if (
+        (user === 'रॉक' && comp === 'सीज़र्स') ||
+        (user === 'पेपर' && comp === 'रॉक') ||
+        (user === 'सीज़र्स' && comp === 'पेपर')
+      ) result = '🎉 आप जीत गए!';
+      else result = 'कंप्यूटर जीत गया, फिर से कोशिश करें!';
+      document.getElementById('rpsMsg').textContent = `आपने चुना: ${user} | कंप्यूटर ने चुना: ${comp} — ${result}`;
+    }
+
+    // पेज खुलते ही एक उदाहरण दिखाएं
+    generateNames();
+  </script>
 </body>
 </html>
