@@ -3,88 +3,374 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Satyam Yadav Hub - स्टाइलिश नाम, 8 गेम्स, Facebook, Instagram, YouTube, स्पिन व्हील, टाइपिंग टेस्ट, फ़ोकस टाइमर और मीडिया प्लेयर।">
   <title>Satyam Yadav Hub</title>
   <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
-      padding: 20px;
+      padding: 16px;
       background: linear-gradient(135deg, #0f172a, #1e293b, #0f766e);
       color: #f8fafc;
       min-height: 100vh;
     }
-    .container { max-width: 1160px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 20px; }
-    header h1 { margin: 0 0 8px; font-size: 2rem; color: #38bdf8; }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
+    .wrap { max-width: 1000px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 16px; }
+    header h1 { margin: 0 0 6px; color: #38bdf8; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 16px; }
+    .tab {
+      padding: 8px 12px; border: none; border-radius: 20px;
+      background: rgba(255,255,255,0.14); color: #fff; cursor: pointer; font-size: 0.88rem;
     }
-    .tab-btn {
-      padding: 9px 13px;
-      border: none;
-      border-radius: 25px;
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.2s;
+    .tab.active, .tab:hover { background: #38bdf8; color: #0f172a; font-weight: 700; }
+    .panel {
+      display: none; background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; padding: 18px;
     }
-    .tab-btn.active, .tab-btn:hover {
-      background: #38bdf8;
-      color: #0f172a;
-      font-weight: bold;
+    .panel.active { display: block; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    input, select, textarea {
+      flex: 1; min-width: 150px; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid #334155; background: #0f172a; color: #fff;
     }
-    .section {
-      display: none;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
-    }
-    .section.active { display: block; }
-    .suggestions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .chip {
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid #38bdf8;
-      color: #e0f2fe;
-      padding: 6px 12px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 0.88rem;
-    }
-    .chip:hover {
-      background: #38bdf8;
-      color: #0f172a;
-      font-weight: bold;
-    }
-    .search-box {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    input[type="text"], input[type="number"], select, textarea {
-      flex: 1;
-      min-width: 160px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-      background: #0f172a;
-      color: #fff;
-      font-size: 0.95rem;
-    }
-    textarea { width: 100%; min-height: 75px; resize: vertical; }
+    textarea { width: 100%; min-height: 70px; }
     .btn {
-      padding: 10px 
+      padding: 9px 14px; border: none; border-radius: 8px; background: #10b981;
+      color: #fff; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block;
+    }
+    .btn-blue { background: #0284c7; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .card {
+      background: #1e293b; padding: 14px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .card.center { text-align: center; }
+    .copy {
+      background: #38bdf8; color: #0f172a; border: none; border-radius: 6px;
+      padding: 5px 9px; font-weight: 700; cursor: pointer;
+    }
+    .item-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .msg { font-weight: 700; color: #34d399; margin-top: 8px; }
+    video, audio { width: 100%; margin-top: 10px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>⚡ Satyam Yadav Hub</h1>
+      <p>स्टाइलिश नाम, 8 गेम्स, Facebook, Instagram, YouTube, टूल्स और मीडिया प्लेयर</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('names', this)">✨ स्टाइलिश नाम</button>
+      <button class="tab" onclick="showTab('games', this)">🎮 गेम्स (8)</button>
+      <button class="tab" onclick="showTab('social', this)">🌐 FB, Insta, YT</button>
+      <button class="tab" onclick="showTab('extras', this)">🎁 पहेली, चैलेंज, मूड</button>
+      <button class="tab" onclick="showTab('tools', this)">🛠️ स्पिन, फ़ॉन्ट, टाइमर</button>
+      <button class="tab" onclick="showTab('ai', this)">🤖 AI व टिप्स</button>
+      <button class="tab" onclick="showTab('media', this)">🎵 मीडिया</button>
+    </div>
+
+    <!-- 1. स्टाइलिश नाम -->
+    <div id="names" class="panel active">
+      <h2>अपने नाम से स्टाइलिश नाम बनाएं</h2>
+      <div class="row">
+        <input id="nameInp" value="सत्यम यादव" placeholder="नाम लिखें">
+        <select id="catSel">
+          <option value="gaming">Gaming</option>
+          <option value="insta">Instagram</option>
+          <option value="yt">YouTube</option>
+          <option value="fb">Facebook</option>
+        </select>
+        <button class="btn" onclick="makeNames()">बनाएं</button>
+      </div>
+      <div id="nameOut" class="grid"></div>
+    </div>
+
+    <!-- 2. 8 गेम्स -->
+    <div id="games" class="panel">
+      <h2>🎮 8 मिनी गेम्स</h2>
+      <div class="grid">
+        <div class="card center">
+          <h3>1. नंबर गेस (1-10)</h3>
+          <input id="gNum" type="number" min="1" max="10" placeholder="1-10" style="width:100%;margin-bottom:8px;">
+          <button class="btn" onclick="guessNum()">चेक</button>
+          <div id="gNumMsg" class="msg"></div>
+        </div>
+
+        <div class="card center">
+          <h3>2. रॉक-पेपर-सीज़र्स</h3>
+          <button class="copy" onclick="rps('रॉक')">रॉक</button>
+          <button class="copy" onclick="rps('पेपर')">पेपर</button>
+          <button class="copy" onclick="rps('सीज़र्स')">सीज़र्स</button>
+          <div id="rpsMsg" class="msg"></div>
+        </div>
+
+        <div class="card center">
+          <h3>3. क्लिक स्कोर</h3>
+          <button class="btn" onclick="fastClick()">क्लिक करें</button>
+          <div id="clkMsg" class="msg">स्कोर: 0</div>
+        </div>
+
+        <div class="card center">
+          <h3>4. कलर मैच</h3>
+          <div id="clrBox" style="width:70px;height:34px;margin:0 auto 8px;border-radius:6px;"></div>
+          <button class="copy" onclick="pickClr('लाल')">लाल</button>
+          <button class="copy" onclick="pickClr('नीला')">नीला</button>
+          <button class="copy" onclick="pickClr('हरा')">हरा</button>
+          <div id="clrMsg" class="msg"></div>
+        </div>
+
+        <div class="card center">
+          <h3>5. मैथ क्विज़</h3>
+          <div id="mQ" style="font-weight:700;margin-bottom:6px;"></div>
+          <input id="mAns" type="number" placeholder="उत्तर" style="width:100%;margin-bottom:8px;">
+          <button class="btn" onclick="chkMath()">जवाब</button>
+          <div id="mMsg" class="msg">स्कोर: 0</div>
+        </div>
+
+        <div class="card center">
+          <h3>6. टॉस (हेड/टेल)</h3>
+          <button class="btn" onclick="toss()">सिक्का उछालें</button>
+          <div id="tossMsg" class="msg">तैयार</div>
+        </div>
+
+        <div class="card center">
+          <h3>7. डाइस (पासा)</h3>
+          <button class="btn" onclick="rollDice()">पासा फेंकें</button>
+          <div id="diceMsg" class="msg">—</div>
+        </div>
+
+        <div class="card center">
+          <h3>8. लकी नंबर (1-100)</h3>
+          <button class="btn" onclick="luckyNum()">नंबर निकालें</button>
+          <div id="luckMsg" class="msg">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Facebook, Instagram, YouTube -->
+    <div id="social" class="panel">
+      <h2>📘 Facebook, 📸 Instagram और ▶️ YouTube</h2>
+      <div class="card" style="margin-bottom:12px;">
+        <div class="row">
+          <input id="fbInp" placeholder="अपना Facebook नाम या लिंक लिखें">
+          <button class="btn" onclick="saveFb()">FB सेव करें</button>
+        </div>
+        <div id="fbOut" class="msg" style="color:#e2e8f0;"></div>
+      </div>
+      <div class="row">
+        <a class="btn btn-blue" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook खोलें ↗</a>
+        <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram खोलें ↗</a>
+        <a class="btn btn-blue" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube खोलें ↗</a>
+      </div>
+    </div>
+
+    <!-- 4. पहेली, चैलेंज, बायो, मूड -->
+    <div id="extras" class="panel">
+      <h2>🧠 पहेलियाँ, चैलेंज, बायो और मूड</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>पहेली</h3>
+          <p id="riddleQ"></p>
+          <button class="copy" onclick="showRiddleAns()">जवाब</button>
+          <button class="copy" onclick="nextRiddle()">अगली</button>
+          <div id="riddleA" class="msg"></div>
+        </div>
+
+        <div class="card">
+          <h3>डेली चैलेंज</h3>
+          <p id="chalTxt"></p>
+          <button class="btn" onclick="newChal()">नया चैलेंज</button>
+        </div>
+
+        <div class="card">
+          <h3>बायो मेकर</h3>
+          <input id="bioInp" value="Satyam Yadav" style="width:100%;margin-bottom:8px;">
+          <button class="btn" onclick="makeBio()">बायो बनाएं</button>
+          <div id="bioOut" class="msg" style="color:#e2e8f0;"></div>
+        </div>
+
+        <div class="card">
+          <h3>मूड बूस्टर</h3>
+          <button class="copy" onclick="moodSet('खुश')">😄 खुश</button>
+          <button class="copy" onclick="moodSet('आराम')">😴 आराम</button>
+          <button class="copy" onclick="moodSet('जोश')">🔥 जोश</button>
+          <div id="moodOut" class="msg" style="color:#e2e8f0;">मूड चुनें</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. स्पिन, फैंसी फ़ॉन्ट, फ़ोकस टाइमर -->
+    <div id="tools" class="panel">
+      <h2>🛠️ स्पिन व्हील, फैंसी फ़ॉन्ट और फ़ोकस टाइमर</h2>
+      <div class="grid">
+        <div class="card center">
+          <h3>स्पिन व्हील</h3>
+          <button class="btn" onclick="spinNow()">स्पिन करें</button>
+          <div id="spinOut" class="msg">—</div>
+        </div>
+
+        <div class="card">
+          <h3>फैंसी फ़ॉन्ट</h3>
+          <input id="fanInp" value="Satyam Yadav" style="width:100%;margin-bottom:8px;">
+          <button class="btn" onclick="makeFancy()">बनाएं</button>
+          <div id="fanOut" class="msg" style="color:#e2e8f0;"></div>
+        </div>
+
+        <div class="card center">
+          <h3>फ़ोकस टाइमर</h3>
+          <div id="tmrTxt" class="msg" style="font-size:1.5rem;">10:00</div>
+          <button class="btn" onclick="startTmr(600)">10m शुरू</button>
+          <button class="copy" onclick="stopTmr()">रोकें</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. AI व टिप्स -->
+    <div id="ai" class="panel">
+      <h2>🤖 Gemini, ChatGPT और पढ़ाई/वीडियो टिप्स</h2>
+      <div class="row">
+        <a class="btn btn-blue" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Gemini खोलें ↗</a>
+        <a class="btn" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">ChatGPT खोलें ↗</a>
+      </div>
+      <div class="card">
+        <h3>पढ़ाई और क्रिएटर टिप</h3>
+        <p>छोटे-छोटे लक्ष्य बनाएं, नियमित अभ्यास करें और वीडियो/पोस्ट में साफ़ व सरल भाषा रखें।</p>
+      </div>
+    </div>
+
+    <!-- 7. मीडिया -->
+    <div id="media" class="panel">
+      <h2>🎵 ऑडियो और वीडियो प्लेयर</h2>
+      <div class="card">
+        <input type="file" accept="audio/*,video/*" onchange="playFile(event)" style="margin-bottom:10px;">
+        <div class="row">
+          <input id="mUrl" placeholder=".mp3 या .mp4 लिंक डालें">
+          <button class="btn" onclick="playLink()">चलाएं</button>
+        </div>
+        <audio id="aud" controls></audio>
+        <video id="vid" controls style="display:none;"></video>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function makeNames() {
+      const n = document.getElementById('nameInp').value.trim() || 'सत्यम यादव';
+      const c = document.getElementById('catSel').value;
+      const list = c === 'gaming'
+        ? [`꧁༒${n}༒꧂`, `⚡${n}_OP⚡`, `★彡[${n}]彡★`, `ツ${n}࿐`]
+        : c === 'insta'
+        ? [`✨_${n}_✨`, `Official_${n}`, `♛ ${n} ♛`, `Itz_${n}`]
+        : c === 'yt'
+        ? [`${n} Official`, `▶ ${n} Vlogs`, `★ ${n} Zone ★`, `${n} Studio`]
+        : [`♛ ${n} ♛`, `★ ${n} Star ★`, `༺${n}༻`, `♥ ${n} ♥`];
+      const out = document.getElementById('nameOut');
+      out.innerHTML = '';
+      list.forEach(s => {
+        const d = document.createElement('div');
+        d.className = 'card item-row';
+        const sp = document.createElement('span'); sp.textContent = s;
+        const b = document.createElement('button'); b.className = 'copy'; b.textContent = 'Copy';
+        b.onclick = () => navigator.clipboard && navigator.clipboard.writeText && navigator.clipboard.writeText(s);
+        d.append(sp, b); out.appendChild(d);
+      });
+    }
+
+    let target = Math.floor(Math.random() * 10) + 1;
+    function guessNum() {
+      const v = Number(document.getElementById('gNum').value);
+      document.getElementById('gNumMsg').textContent = v === target ? '🎉 सही नंबर!' : (v < target ? 'बड़ा नंबर डालें' : 'छोटा नंबर डालें');
+      if (v === target) target = Math.floor(Math.random() * 10) + 1;
+    }
+    function rps(u) {
+      const opts = ['रॉक', 'पेपर', 'सीज़र्स'];
+      const comp = opts[Math.floor(Math.random() * 3)];
+      const res = u === comp ? 'ड्रॉ!' : ((u === 'रॉक' && comp === 'सीज़र्स') || (u === 'पेपर' && comp === 'रॉक') || (u === 'सीज़र्स' && comp === 'पेपर')) ? '🎉 आप जीते!' : 'कंप्यूटर जीता';
+      document.getElementById('rpsMsg').textContent = `${u} vs ${comp} — ${res}`;
+    }
+    let clk = 0;
+    function fastClick() { clk++; document.getElementById('clkMsg').textContent = `स्कोर: ${clk}`; }
+    const clrs = [{ n: 'लाल', h: '#ef4444' }, { n: 'नीला', h: '#3b82f6' }, { n: 'हरा', h: '#22c55e' }];
+    let curClr = clrs[0];
+    function newClr() { curClr = clrs[Math.floor(Math.random() * 3)]; document.getElementById('clrBox').style.background = curClr.h; }
+    function pickClr(name) { document.getElementById('clrMsg').textContent = name === curClr.n ? '✅ सही!' : `यह ${curClr.n} था`; newClr(); }
+
+    let mAns = 0, mScore = 0;
+    function newMath() {
+      const a = Math.floor(Math.random() * 10) + 1, b = Math.floor(Math.random() * 10) + 1;
+      mAns = a + b; document.getElementById('mQ').textContent = `${a} + ${b} = ?`; document.getElementById('mAns').value = '';
+    }
+    function chkMath() {
+      if (Number(document.getElementById('mAns').value) === mAns) mScore++;
+      document.getElementById('mMsg').textContent = `स्कोर: ${mScore}`; newMath();
+    }
+    function toss() { document.getElementById('tossMsg').textContent = Math.random() < 0.5 ? '👑 हेड' : '🪙 टेल'; }
+    function rollDice() { document.getElementById('diceMsg').textContent = `🎲 ${Math.floor(Math.random() * 6) + 1}`; }
+    function luckyNum() { document.getElementById('luckMsg').textContent = `🍀 ${Math.floor(Math.random() * 100) + 1}`; }
+
+    function saveFb() {
+      const v = document.getElementById('fbInp').value.trim();
+      document.getElementById('fbOut').textContent = v ? `सेव किया गया: ${v}` : 'कृपया कुछ लिखें';
+    }
+
+    const rids = [
+      { q: 'ऐसी कौन-सी चीज़ है जो बोलती है पर उसका मुँह नहीं होता?', a: 'गूँज / प्रतिध्वनि' },
+      { q: 'किस महीने में 28 दिन होते हैं?', a: 'सभी महीनों में कम से कम 28 दिन होते हैं' }
+    ];
+    let rIdx = 0;
+    function showRid() { document.getElementById('riddleQ').textContent = rids[rIdx].q; document.getElementById('riddleA').textContent = ''; }
+    function showRiddleAns() { document.getElementById('riddleA').textContent = `उत्तर: ${rids[rIdx].a}`; }
+    function nextRiddle() { rIdx = (rIdx + 1) % rids.length; showRid(); }
+
+    const chals = ['15 मिनट ध्यान से पढ़ाई करें', 'कोई 3 गेम खेलें', 'आज का एक छोटा लक्ष्य पूरा करें'];
+    function newChal() { document.getElementById('chalTxt').textContent = chals[Math.floor(Math.random() * chals.length)]; }
+    function makeBio() {
+      const b = document.getElementById('bioInp').value.trim() || 'Satyam Yadav';
+      document.getElementById('bioOut').textContent = `⚡ ${b} | क्रिएटर, गेमर व लर्नर`;
+    }
+    function moodSet(m) {
+      const map = { 'खुश': '😄 शानदार! अपनी अच्छी ऊर्जा आगे बढ़ाएं।', 'आराम': '😴 थोड़ा पानी पिएं और आराम करें।', 'जोश': '🔥 बढ़िया! एक लक्ष्य चुनकर शुरुआत करें।' };
+      document.getElementById('moodOut').textContent = map[m];
+    }
+
+    const spins = ['🎮 गेम खेलें', '🧠 पहेली हल करें', '✨ नया नाम बनाएं', '📚 पढ़ाई करें'];
+    function spinNow() { document.getElementById('spinOut').textContent = spins[Math.floor(Math.random() * spins.length)]; }
+    function makeFancy() {
+      const t = document.getElementById('fanInp').value.trim() || 'Satyam Yadav';
+      document.getElementById('fanOut').textContent = `【${t}】  |  『${t}』  |  ✦ ${t} ✦`;
+    }
+
+    let tmrInt = null;
+    function startTmr(sec) {
+      clearInterval(tmrInt); let r = sec;
+      const draw = () => { document.getElementById('tmrTxt').textContent = `${String(Math.floor(r/60)).padStart(2,'0')}:${String(r%60).padStart(2,'0')}`; };
+      draw();
+      tmrInt = setInterval(() => { r--; draw(); if (r <= 0) { clearInterval(tmrInt); document.getElementById('tmrTxt').textContent = 'पूरा हुआ'; } }, 1000);
+    }
+    function stopTmr() { clearInterval(tmrInt); }
+
+    function playFile(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const u = URL.createObjectURL(f), a = document.getElementById('aud'), v = document.getElementById('vid');
+      if (f.type.startsWith('video/')) { a.style.display = 'none'; v.style.display = 'block'; v.src = u; v.play(); }
+      else { v.style.display = 'none'; a.style.display = 'block'; a.src = u; a.play(); }
+    }
+    function playLink() {
+      const u = document.getElementById('mUrl').value.trim(); if (!u) return;
+      const a = document.getElementById('aud'), v = document.getElementById('vid');
+      if (u.toLowerCase().includes('.mp4')) { a.style.display = 'none'; v.style.display = 'block'; v.src = u; v.play(); }
+      else { v.style.display = 'none'; a.style.display = 'block'; a.src = u; a.play(); }
+    }
+
+    makeNames(); newClr(); newMath(); showRid(); newChal(); makeBio(); makeFancy();
+  </script>
+</body>
+</html>
