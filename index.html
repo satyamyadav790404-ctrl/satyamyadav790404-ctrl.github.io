@@ -1,404 +1,73 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Satyam Yadav Hub</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: system-ui, -apple-system, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            padding: 16px;
-            background: linear-gradient(135deg, #0f172a, #1e293b, #4c1d95);
-            color: #f8fafc;
-            min-height: 100vh;
-            line-height: 1.5;
-        }
-        .wrap {
-            max-width: 950px;
-            margin: 0 auto;
-        }
-        header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        header h1 {
-            color: #38bdf8;
-            font-size: 1.8rem;
-            margin-bottom: 6px;
-        }
-        header p {
-            color: #cbd5e1;
-            font-size: 0.95rem;
-        }
-        /* Tabs Styling */
-        .tabs {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-        .tab-btn {
-            padding: 10px 16px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 25px;
-            background: rgba(255, 255, 255, 0.1);
-            color: #fff;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: background 0.2s, transform 0.1s;
-        }
-        .tab-btn:active {
-            transform: scale(0.96);
-        }
-        .tab-btn.active, .tab-btn:hover {
-            background: #38bdf8;
-            color: #0f172a;
-            border-color: #38bdf8;
-        }
-        /* Panels Styling */
-        .panel {
-            display: none;
-            background: rgba(15, 23, 42, 0.92);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 14px;
-            padding: 20px;
-            animation: fadeIn 0.25s ease-in-out;
-        }
-        .panel.active {
-            display: block;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .panel h2 {
-            margin-bottom: 14px;
-            color: #38bdf8;
-            font-size: 1.3rem;
-        }
-        /* Form & Inputs */
-        .row {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 14px;
-        }
-        input, select, textarea {
-            flex: 1;
-            min-width: 180px;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #334155;
-            background: #0f172a;
-            color: #fff;
-            font-size: 0.95rem;
-            outline: none;
-        }
-        input:focus, select:focus, textarea:focus {
-            border-color: #38bdf8;
-        }
-        .btn {
-            padding: 11px 18px;
-            border: none;
-            border-radius: 8px;
-            background: #10b981;
-            color: #fff;
-            font-weight: 700;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            text-align: center;
-            font-size: 0.95rem;
-        }
-        .btn:hover {
-            background: #059669;
-        }
-        .btn-blue {
-            background: #0284c7;
-        }
-        .btn-blue:hover {
-            background: #0369a1;
-        }
-        /* Grid & Cards */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-        }
-        .card {
-            background: #1e293b;
-            padding: 16px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            text-align: center;
-        }
-        .card h3 {
-            margin-bottom: 8px;
-            font-size: 1.1rem;
-        }
-        .card p {
-            font-size: 0.85rem;
-            color: #cbd5e1;
-            margin-bottom: 12px;
-        }
-        .msg {
-            font-weight: 600;
-            color: #34d399;
-            margin-top: 10px;
-            min-height: 20px;
-        }
-        .note-item {
-            background: #1e293b;
-            padding: 10px 14px;
-            border-radius: 8px;
-            margin-top: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-        }
-        .player-box {
-            margin-top: 14px;
-            width: 100%;
-            max-width: 100%;
-            overflow: hidden;
-            border-radius: 10px;
-        }
-        .player-box iframe {
-            width: 100%;
-            max-width: 100%;
-            min-height: 320px;
-            border-radius: 10px;
-        }
-    </style>
-</head>
-<body>
-
-    <div class="wrap">
-        <header>
-            <h1>Satyam Yadav Hub</h1>
-            <p>यहाँ नाम, सोशल मीडिया, डेली टूल्स, क्विक नोट्स और YouTube प्लेयर एक ही जगह पर हैं</p>
-        </header>
-
-        <!-- Navigation Tabs -->
-        <div class="tabs">
-            <button class="tab-btn active" onclick="openTab('names', this)">नाम</button>
-            <button class="tab-btn" onclick="openTab('social', this)">FB, Insta, YT</button>
-            <button class="tab-btn" onclick="openTab('daily', this)">डेली टूल्स</button>
-            <button class="tab-btn" onclick="openTab('notes', this)">मेरे नोट्स</button>
-            <button class="tab-btn" onclick="openTab('youtube', this)">YouTube Player</button>
-        </div>
-
-        <!-- Tab 1: Names -->
-        <div id="names" class="panel active">
-            <h2>अपना नाम और कैटेगरी सेव करें</h2>
-            <div class="row">
-                <input type="text" id="nameInput" placeholder="अपना नाम लिखें" value="Satyam Yadav">
-                <select id="catSel">
-                    <option value="Gaming">Gaming</option>
-                    <option value="Study">Study</option>
-                    <option value="Vlog / Content">Vlog / Content</option>
-                    <option value="Personal">Personal</option>
-                </select>
+```html
+<!-- ... existing code ... -->
+    <title>Class 9th Half-Yearly Exam Portal | 8 Sets</title>
+<!-- ... existing code ... -->
+                        <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                            All 8 Official Question Paper Sets • Session 2025–26
+                        </p>
+<!-- ... existing code ... -->
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search code (SS, BP, KPS, GM-02, SR) or subject..." 
+                        class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
+                    >
+<!-- ... existing code ... -->
+                <div>
+                    <h2 class="text-sm font-semibold text-indigo-950" id="resultsCount">Showing 8 Question Paper Sets</h2>
+                    <p class="text-xs text-indigo-700">Click "View Paper" on any set to preview, switch subjects, or print/save PDF.</p>
+                </div>
             </div>
-            <button class="btn" onclick="saveProfile()">Save Profile</button>
-            <div class="msg" id="nameMsg"></div>
-        </div>
-
-        <!-- Tab 2: Social Media -->
-        <div id="social" class="panel">
-            <h2>सोशल मीडिया लिंक्स</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>YouTube</h3>
-                    <p>वीडियो देखें और चैनल ओपन करें</p>
-                    <a href="https://www.youtube.com" target="_blank" rel="noopener" class="btn btn-blue">Open YouTube</a>
-                </div>
-                <div class="card">
-                    <h3>Instagram</h3>
-                    <p>रील्स और प्रोफाइल ओपन करें</p>
-                    <a href="https://www.instagram.com" target="_blank" rel="noopener" class="btn btn-blue">Open Instagram</a>
-                </div>
-                <div class="card">
-                    <h3>Facebook</h3>
-                    <p>अपनी फेसबुक फीड ओपन करें</p>
-                    <a href="https://www.facebook.com" target="_blank" rel="noopener" class="btn btn-blue">Open Facebook</a>
-                </div>
+            <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+                <span class="px-2.5 py-1 bg-white text-indigo-700 border border-indigo-200 rounded-lg shadow-xs">SS</span>
+                <span class="px-2.5 py-1 bg-white text-indigo-700 border border-indigo-200 rounded-lg shadow-xs">BP</span>
+                <span class="px-2.5 py-1 bg-white text-indigo-700 border border-indigo-200 rounded-lg shadow-xs">KPS</span>
+                <span class="px-2.5 py-1 bg-white text-indigo-700 border border-indigo-200 rounded-lg shadow-xs">GM-02</span>
+                <span class="px-2.5 py-1 bg-white text-indigo-700 border border-indigo-200 rounded-lg shadow-xs">A-IX</span>
+                <span class="px-2.5 py-1 bg-white text-indigo-700 border border-indigo-200 rounded-lg shadow-xs">RS-09</span>
+                <span class="px-2.5 py-1 bg-white text-indigo-700 border border-indigo-200 rounded-lg shadow-xs">MK-IX</span>
+                <span class="px-2.5 py-1 bg-white text-indigo-700 border border-indigo-200 rounded-lg shadow-xs">SR</span>
             </div>
         </div>
 
-        <!-- Tab 3: Daily Tools -->
-        <div id="daily" class="panel">
-            <h2>डेली उपयोगी टूल्स और वेबसाइट्स</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>Google Search</h3>
-                    <p>कुछ भी तुरंत खोजें</p>
-                    <a href="https://www.google.com" target="_blank" rel="noopener" class="btn">Open Google</a>
-                </div>
-                <div class="card">
-                    <h3>Google Translate</h3>
-                    <p>भाषा अनुवाद करने के लिए</p>
-                    <a href="https://translate.google.com" target="_blank" rel="noopener" class="btn">Open Translate</a>
-                </div>
-                <div class="card">
-                    <h3>GitHub</h3>
-                    <p>अपना कोड मैनेज करें</p>
-                    <a href="https://github.com" target="_blank" rel="noopener" class="btn">Open GitHub</a>
-                </div>
-            </div>
+        <!-- Grid of 8 Paper Sets -->
+        <div id="papersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- ... existing code ... -->
+            <p class="text-sm text-slate-500 mt-1 max-w-sm mx-auto">Try searching with a valid set code like <strong>SS</strong>, <strong>BP</strong>, <strong>KPS</strong>, <strong>GM-02</strong>, <strong>SR</strong>, or reset your filter.</p>
+            <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 bg-indigo-600 text-white text-sm font-medium rounded-xl hover:bg-indigo-700 transition">
+                Show All 8 Sets
+            </button>
+<!-- ... existing code ... -->
+            <p>© 2026 Class 9th Half-Yearly Exam Portal. All sample papers formatted for study & practice.</p>
+            <p class="font-medium text-slate-600">Codes: SS • BP • KPS • GM-02 • A-IX • RS-09 • MK-IX • SR</p>
         </div>
-
-        <!-- Tab 4: Quick Notes -->
-        <div id="notes" class="panel">
-            <h2>क्विक नोट्स</h2>
-            <div class="row">
-                <input type="text" id="noteInput" placeholder="यहाँ कोई जरूरी नोट या काम लिखें...">
-                <button class="btn" onclick="addNote()">जोड़ें</button>
-            </div>
-            <div id="notesList"></div>
-        </div>
-
-        <!-- Tab 5: YouTube Player -->
-        <div id="youtube" class="panel">
-            <h2>YouTube वीडियो लोड करें</h2>
-            <div class="row">
-                <input type="text" id="youtubeVideoId" placeholder="YouTube Video ID लिखें (जैसे dQw4w9WgXcQ)">
-                <button class="btn" onclick="loadYouTubeVideo()">लोड करें</button>
-            </div>
-            <div class="msg" id="ytMsg"></div>
-            <div class="player-box">
-                <div id="player"></div>
-            </div>
-        </div>
-    </div>
-
-    <script src="https://www.youtube.com/iframe_api"></script>
-    <script>
-        // Tab switching function (Fast & Lag-free)
-        function openTab(tabId, btnElement) {
-            const panels = document.querySelectorAll('.panel');
-            const buttons = document.querySelectorAll('.tab-btn');
-
-            panels.forEach(p => p.classList.remove('active'));
-            buttons.forEach(b => b.classList.remove('active'));
-
-            document.getElementById(tabId).classList.add('active');
-            btnElement.classList.add('active');
-        }
-
-        // Save Profile to LocalStorage
-        function saveProfile() {
-            const name = document.getElementById('nameInput').value.trim();
-            const cat = document.getElementById('catSel').value;
-            const msg = document.getElementById('nameMsg');
-
-            if (!name) {
-                msg.style.color = '#f87171';
-                msg.textContent = 'कृपया पहले अपना नाम लिखें।';
-                return;
+<!-- ... existing code ... -->
+            {
+                id: 7,
+                setNumber: 'Set 7',
+                code: 'MK-IX',
+                title: 'Half-Yearly Exam Set 7 (MK-IX)',
+                year: '2025–26',
+                badgeColor: 'bg-slate-800 text-white',
+                softBg: 'bg-slate-100 text-slate-700 border-slate-300',
+                description: 'MK-IX master revision set covering full first-term syllabus.',
+                subjects: ['Hindi', 'English', 'Maths', 'Science', 'Social Science', 'Sanskrit'],
+                maxMarks: 70,
+                duration: '3 Hours 15 Min'
+            },
+            {
+                id: 8,
+                setNumber: 'Set 8',
+                code: 'SR',
+                title: 'Half-Yearly Exam Set 8 (SR)',
+                year: '2025–26',
+                badgeColor: 'bg-indigo-600 text-white',
+                softBg: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                description: 'SR special revision series half-yearly question paper covering key NCERT topics.',
+                subjects: ['Hindi', 'English', 'Maths', 'Science', 'Social Science', 'Sanskrit'],
+                maxMarks: 70,
+                duration: '3 Hours 15 Min'
             }
-
-            localStorage.setItem('hub_name', name);
-            localStorage.setItem('hub_cat', cat);
-            msg.style.color = '#34d399';
-            msg.textContent = `सेव हो गया: ${name} (${cat})`;
-        }
-
-        // Load saved data on page load
-        window.onload = function() {
-            const savedName = localStorage.getItem('hub_name');
-            const savedCat = localStorage.getItem('hub_cat');
-            if (savedName) document.getElementById('nameInput').value = savedName;
-            if (savedCat) document.getElementById('catSel').value = savedCat;
-            renderNotes();
-        };
-
-        // Notes logic
-        function addNote() {
-            const input = document.getElementById('noteInput');
-            const text = input.value.trim();
-            if (!text) return;
-
-            const notes = JSON.parse(localStorage.getItem('hub_notes') || '[]');
-            notes.push(text);
-            localStorage.setItem('hub_notes', JSON.stringify(notes));
-            input.value = '';
-            renderNotes();
-        }
-
-        function deleteNote(index) {
-            const notes = JSON.parse(localStorage.getItem('hub_notes') || '[]');
-            notes.splice(index, 1);
-            localStorage.setItem('hub_notes', JSON.stringify(notes));
-            renderNotes();
-        }
-
-        function renderNotes() {
-            const list = document.getElementById('notesList');
-            const notes = JSON.parse(localStorage.getItem('hub_notes') || '[]');
-            list.innerHTML = '';
-
-            notes.forEach((note, index) => {
-                const div = document.createElement('div');
-                div.className = 'note-item';
-                div.innerHTML = `<span>${note}</span><button class="btn" style="background:#ef4444;padding:5px 10px;font-size:0.8rem;" onclick="deleteNote(${index})">हटाएं</button>`;
-                list.appendChild(div);
-            });
-        }
-
-        // YouTube IFrame Player API logic
-        let player;
-        let ytApiReady = false;
-
-        function onYouTubeIframeAPIReady() {
-            ytApiReady = true;
-        }
-
-        function loadYouTubeVideo() {
-            const videoId = document.getElementById('youtubeVideoId').value.trim();
-            const ytMsg = document.getElementById('ytMsg');
-
-            if (!videoId) {
-                ytMsg.style.color = '#f87171';
-                ytMsg.textContent = 'कृपया पहले YouTube Video ID लिखें।';
-                return;
-            }
-
-            if (!ytApiReady || typeof YT === 'undefined' || typeof YT.Player === 'undefined') {
-                ytMsg.style.color = '#facc15';
-                ytMsg.textContent = 'YouTube प्लेयर लोड हो रहा है, एक सेकंड बाद फिर क्लिक करें।';
-                return;
-            }
-
-            ytMsg.style.color = '#34d399';
-            ytMsg.textContent = `वीडियो लोड किया जा रहा है: ${videoId}`;
-
-            if (player && typeof player.loadVideoById === 'function') {
-                player.loadVideoById(videoId);
-            } else {
-                player = new YT.Player('player', {
-                    height: '360',
-                    width: '100%',
-                    videoId: videoId,
-                    events: {
-                        'onReady': onPlayerReady
-                    }
-                });
-            }
-        }
-
-        function onPlayerReady(event) {
-            event.target.playVideo();
-        }
-    </script>
-
-</body>
-</html>
+        ];
+<!-- ... existing code ... -->
+```
